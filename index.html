@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT-01 // STUDIO CONTAINMENT & OPERATIONS CHECKLIST</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        panel: {
+                            bg: '#16181a',
+                            surface: '#1f2225',
+                            raised: '#282c30',
+                            border: '#3a3f45',
+                        },
+                        paper: {
+                            bg: '#f2efe9',
+                            surface: '#fbf9f5',
+                            border: '#c7c2b8',
+                            ink: '#1a1c1e',
+                        },
+                        signal: {
+                            amber: '#f59e0b',
+                            amberDark: '#b45309',
+                            green: '#10b981',
+                            greenBright: '#34d399',
+                            red: '#ef4444',
+                            blue: '#3b82f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tactile Industrial Styling & Custom Controls */
+        :root {
+            --bg-main: #141618;
+            --bg-card: #1d2023;
+            --bg-inset: #111315;
+            --border-color: #363b40;
+            --text-primary: #eceef0;
+            --text-secondary: #9ba1a6;
+            --accent-amber: #f59e0b;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+        }
+
+        body.theme-manual {
+            --bg-main: #eae6dd;
+            --bg-card: #f7f4ed;
+            --bg-inset: #e0dbd0;
+            --border-color: #b8b2a6;
+            --text-primary: #181a1b;
+            --text-secondary: #52575c;
+            --accent-amber: #d97706;
+            --accent-green: #059669;
+            --accent-red: #dc2626;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .industrial-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        body.theme-manual .industrial-card {
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .inset-well {
+            background-color: var(--bg-inset);
+            border: 1.5px solid var(--border-color);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+        }
+
+        body.theme-manual .inset-well {
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Tactile Pushbutton */
+        .tactile-btn {
+            transition: transform 0.06s ease, box-shadow 0.06s ease, background-color 0.15s ease;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+        }
+        .tactile-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+        }
+        body.theme-manual .tactile-btn {
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hazard Stripes for Critical Containment & Reset Guard */
+        .hazard-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #f59e0b,
+                #f59e0b 10px,
+                #181a1b 10px,
+                #181a1b 20px
+            );
+        }
+
+        .hazard-stripes-red {
+            background: repeating-linear-gradient(
+                -45deg,
+                #ef4444,
+                #ef4444 10px,
+                #181a1b 10px,
+                #181a1b 20px
+            );
+        }
+
+        /* Phosphor Glow in Control Panel Mode */
+        body:not(.theme-manual) .glow-green {
+            text-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+        body:not(.theme-manual) .glow-amber {
+            text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+        }
+        body:not(.theme-manual) .glow-red {
+            text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+        }
+
+        /* Studio Lockdown Pulse */
+        @keyframes pulse-border {
+            0%, 100% { border-color: #10b981; box-shadow: 0 0 18px rgba(16, 185, 129, 0.2); }
+            50% { border-color: #34d399; box-shadow: 0 0 28px rgba(16, 185, 129, 0.45); }
+        }
+        .lockdown-active {
+            animation: pulse-border 3s infinite ease-in-out;
+        }
+
+        /* Print Stylesheet for Studio Clipboard Export */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .industrial-card {
+                background: #ffffff !important;
+                border: 1.5px solid #000000 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                margin-bottom: 12pt !important;
+            }
+            .inset-well {
+                background: #f5f5f5 !important;
+                border: 1px solid #666666 !important;
+                box-shadow: none !important;
+            }
+            .print-checkbox {
+                border: 1.5px solid #000000 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            * {
+                text-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-amber-500 selection:text-black">
+
+    <!-- TOP REACTOR TELEMETRY & STATUS BAR -->
+    <header class="sticky top-0 z-40 border-b-2 border-[var(--border-color)] bg-[var(--bg-card)]/95 backdrop-blur-sm">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Unit Identification & Operational State -->
+            <div class="flex items-center gap-3">
+                <div id="status-led" class="w-4 h-4 rounded-sm bg-amber-500 border border-black/40 shadow-inner transition-colors duration-300"></div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs tracking-widest uppercase opacity-75">FACILITY // STUDIO-01</span>
+                        <span id="date-display" class="font-mono text-xs px-1.5 py-0.5 rounded bg-black/20 border border-[var(--border-color)]"></span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span class="font-mono text-xs uppercase opacity-70">STATE:</span>
+                        <span id="reactor-state-badge" class="font-mono text-xs sm:text-sm font-bold tracking-wider uppercase text-amber-500 glow-amber">
+                            STARTUP SEQUENCE
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Utility Controls: Audio, Theme, Print -->
+            <div class="flex items-center gap-2 no-print">
+                <button id="btn-audio" onclick="toggleAudio()" title="Toggle Tactile Switch Audio"
+                    class="tactile-btn font-mono text-xs font-bold px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] flex items-center gap-1.5 cursor-pointer">
+                    <span id="audio-icon">🔊</span>
+                    <span id="audio-label" class="hidden sm:inline">AUDIO: ON</span>
+                </button>
+
+                <button id="btn-theme" onclick="toggleTheme()" title="Switch Console / Paper Manual Theme"
+                    class="tactile-btn font-mono text-xs font-bold px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] flex items-center gap-1.5 cursor-pointer">
+                    <span id="theme-icon">◐</span>
+                    <span id="theme-label" class="hidden sm:inline">CONSOLE</span>
+                </button>
+
+                <button onclick="window.print()" title="Print Clipboard Sheet"
+                    class="tactile-btn font-mono text-xs font-bold px-3 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] flex items-center gap-1.5 cursor-pointer">
+                    <span>🖨️</span>
+                    <span class="hidden sm:inline">PRINT SHEET</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6 space-y-6">
+
+        <!-- CONTROL PANEL: REACTOR OUTPUT / ENERGY LEVEL SELECTOR -->
+        <section class="industrial-card rounded-md p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-color)]">
+                <div>
+                    <h1 class="font-mono text-base sm:text-lg font-extrabold tracking-tight uppercase flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 bg-amber-500"></span>
+                        REACTOR POWER OUTPUT // EXECUTIVE CAPACITY
+                    </h1>
+                    <p class="text-xs sm:text-sm opacity-75 mt-0.5">Select current capacity level. Non-essential protocols automatically bypass on low-energy cycles.</p>
+                </div>
+                <div class="font-mono text-xs px-2.5 py-1 rounded inset-well self-start sm:self-center">
+                    ACTIVE STEP LOAD: <span id="progress-counter" class="font-bold text-emerald-500">0 / 0</span>
+                </div>
+            </div>
+
+            <!-- 3-Position Rotary/Segmented Selector -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 no-print" role="radiogroup" aria-label="Reactor Output Mode">
+                <!-- Mode 1: SCRAM / 25% -->
+                <button onclick="setEnergyMode('scram')" id="mode-btn-scram"
+                    class="tactile-btn text-left p-3.5 rounded border-2 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <span class="font-mono text-xs font-extrabold tracking-wider px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/40">
+                            25% OUTPUT
+                        </span>
+                        <span id="led-scram" class="w-3 h-3 rounded-full border border-black/50 bg-neutral-700"></span>
+                    </div>
+                    <div class="font-mono font-bold text-sm uppercase">SCRAM / LOW POWER</div>
+                    <div class="text-xs opacity-75 mt-1 leading-snug">Survival anchors only. Zero guilt. Protects baseline stability &amp; hydration.</div>
+                </button>
+
+                <!-- Mode 2: NOMINAL / 75% -->
+                <button onclick="setEnergyMode('nominal')" id="mode-btn-nominal"
+                    class="tactile-btn text-left p-3.5 rounded border-2 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <span class="font-mono text-xs font-extrabold tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                            75% OUTPUT
+                        </span>
+                        <span id="led-nominal" class="w-3 h-3 rounded-full border border-black/50 bg-neutral-700"></span>
+                    </div>
+                    <div class="font-mono font-bold text-sm uppercase">NOMINAL OPERATIONS</div>
+                    <div class="text-xs opacity-75 mt-1 leading-snug">Standard daily physical anchor. Fast 10–15 min perimeter resets around painting.</div>
+                </button>
+
+                <!-- Mode 3: FULL POWER / 100% -->
+                <button onclick="setEnergyMode('full')" id="mode-btn-full"
+                    class="tactile-btn text-left p-3.5 rounded border-2 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="flex items-center justify-between w-full mb-1.5">
+                        <span class="font-mono text-xs font-extrabold tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                            100% OUTPUT
+                        </span>
+                        <span id="led-full" class="w-3 h-3 rounded-full border border-black/50 bg-neutral-700"></span>
+                    </div>
+                    <div class="font-mono font-bold text-sm uppercase">FULL POWER / OVERHAUL</div>
+                    <div class="text-xs opacity-75 mt-1 leading-snug">High-energy day additions: laundry, deep studio dust sweep &amp; supply restock.</div>
+                </button>
+            </div>
+
+            <!-- Dedicated 0% Output Refuel / Plant Inspection Day Switch -->
+            <div class="mt-3 pt-3 border-t border-[var(--border-color)]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-2.5">
+                    <span id="led-refuel" class="w-3 h-3 rounded-full border border-black/50 bg-neutral-600 shrink-0"></span>
+                    <div>
+                        <div class="font-mono text-xs font-extrabold uppercase tracking-wide flex items-center gap-2">
+                            <span>0% OUTPUT // REFUEL &amp; PLANT INSPECTION</span>
+                            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                                NO PAINTING • MAINTENANCE ONLY
+                            </span>
+                        </div>
+                        <p class="text-xs opacity-75">De-energizes studio painting &amp; routes 100% of capacity to catching up on piled-up apartment &amp; auxiliary chores.</p>
+                    </div>
+                </div>
+                <button onclick="setEnergyMode('refuel')" id="mode-btn-refuel"
+                    class="tactile-btn font-mono text-xs font-extrabold px-3.5 py-2 rounded border-2 border-[var(--border-color)] bg-[var(--bg-inset)] uppercase shrink-0 cursor-pointer transition-all">
+                    ENTER REFUEL DAY
+                </button>
+            </div>
+
+            <!-- Print-only active mode readout -->
+            <div class="hidden print:block font-mono text-xs border border-black p-2 mt-2">
+                SELECTED REACTOR OUTPUT MODE: <span id="print-mode-label" class="font-bold uppercase">NOMINAL OPERATIONS (75%)</span>
+            </div>
+        </section>
+
+        <!-- PHASE 01: PRE-STARTUP & CONTAINMENT -->
+        <section id="phase-01-card" class="industrial-card rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-amber-500 text-black">PHASE 01</span>
+                    <div>
+                        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">PRE-STARTUP &amp; CONTAINMENT</h2>
+                        <p class="text-xs opacity-75">Morning physical anchor (10–15 min cap) • Transition body into physical space</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="phase-01-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded inset-well text-amber-500">
+                        STANDBY
+                    </span>
+                    <button onclick="openAddModal('phase01')" class="no-print tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-amber-500 cursor-pointer">
+                        + STEP
+                    </button>
+                </div>
+            </div>
+            <div id="list-phase01" class="divide-y divide-[var(--border-color)]">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PASSIVE BACKGROUND CYCLES / AUXILIARY PROCESSING LOOPS -->
+        <section id="passive-loops-card" class="industrial-card rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-teal-500 text-black">AUX LOOPS</span>
+                    <div>
+                        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide flex items-center gap-2">
+                            PASSIVE BACKGROUND CYCLES
+                            <span id="passive-active-badge" class="hidden font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40">
+                                0 RUNNING
+                            </span>
+                        </h2>
+                        <p class="text-xs opacity-75">Fire-and-forget appliance cycles • Runs passively while you paint in Phase 02</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button onclick="openPassiveModal()" class="tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-teal-400 cursor-pointer">
+                        + PASSIVE LOOP
+                    </button>
+                </div>
+            </div>
+            <div id="list-passive-loops" class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 bg-black/5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PHASE 02: REACTOR CRITICALITY — STUDIO LOCKDOWN (PROTECTED PAINTING BLOCK) -->
+        <section id="phase-02-card" class="industrial-card rounded-md overflow-hidden border-2 transition-all duration-300">
+            <div class="hazard-stripes h-2 w-full opacity-80"></div>
+            <div class="p-4 sm:p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-color)]">
+                    <div class="flex items-start gap-2.5">
+                        <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-emerald-500 text-black mt-0.5">PHASE 02</span>
+                        <div>
+                            <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">
+                                REACTOR CRITICALITY // STUDIO LOCKDOWN
+                            </h2>
+                            <p id="lockdown-subtext" class="text-xs sm:text-sm opacity-80 mt-0.5">
+                                Protected deep-work painting window. Engage containment to suspend all housekeeping thoughts.
+                            </p>
+                        </div>
+                    </div>
+                    <span id="lockdown-status-pill" class="font-mono text-xs font-extrabold px-3 py-1 rounded inset-well text-amber-500">
+                        CONTAINMENT: OPEN
+                    </span>
+                </div>
+
+                <!-- Refuel / Plant Inspection Stand-Down Notice -->
+                <div id="refuel-standdown-banner" class="hidden my-4 p-3.5 rounded border-2 border-sky-500/70 bg-sky-950/35">
+                    <div class="font-mono text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                        ⚙ CORE DE-ENERGIZED FOR REFUEL &amp; PLANT INSPECTION (0% POWER OUTPUT)
+                    </div>
+                    <p class="text-xs opacity-85 mt-1">
+                        Painting generation is suspended today. All maintenance, laundry, cleaning, and backlog tasks in Phase 03 &amp; Phase 04 are unlocked for catch-up.
+                    </p>
+                </div>
+
+                <!-- Lockdown Active Warning Banner -->
+                <div id="lockdown-banner" class="hidden my-4 p-4 rounded border-2 border-emerald-500 bg-emerald-950/40 text-center">
+                    <div class="font-mono text-xs tracking-widest text-emerald-400 uppercase mb-1">
+                        ● ISOLATION PROTOCOLS ENFORCED ●
+                    </div>
+                    <div class="font-mono text-base sm:text-xl font-extrabold text-emerald-300 tracking-wide uppercase glow-green">
+                        CORE AT FULL POWER — HOUSEKEEPING SUSPENDED. DO NOT INTERRUPT.
+                    </div>
+                    <div class="text-xs text-emerald-200/80 mt-1.5 font-mono">
+                        Dishes, clutter, and errands are legally non-existent until cooldown sequence is initiated.
+                    </div>
+                </div>
+
+                <!-- Studio Timer & Containment Switch Controls -->
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <!-- Chrono / Timer Display -->
+                    <div class="md:col-span-7 inset-well rounded p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[11px] uppercase tracking-wider opacity-70">STUDIO CHRONOMETER</span>
+                                <div class="flex rounded overflow-hidden border border-[var(--border-color)] no-print">
+                                    <button onclick="setTimerMode('stopwatch')" id="btn-timer-stopwatch"
+                                        class="font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer bg-amber-500 text-black">
+                                        ELAPSED
+                                    </button>
+                                    <button onclick="setTimerMode('countdown')" id="btn-timer-countdown"
+                                        class="font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer opacity-70">
+                                        BLOCK
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="studio-timer-display" class="font-mono text-3xl sm:text-4xl font-extrabold tracking-wider mt-1 tabular-nums">
+                                00:00:00
+                            </div>
+                        </div>
+
+                        <!-- Block duration presets (shown in countdown mode) & reset -->
+                        <div class="flex flex-wrap items-center gap-1.5 no-print">
+                            <div id="countdown-presets" class="hidden flex items-center gap-1">
+                                <button onclick="setCountdownMinutes(90)" class="tactile-btn font-mono text-xs px-2 py-1.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] cursor-pointer">90m</button>
+                                <button onclick="setCountdownMinutes(180)" class="tactile-btn font-mono text-xs px-2 py-1.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] cursor-pointer">3h</button>
+                                <button onclick="setCountdownMinutes(240)" class="tactile-btn font-mono text-xs px-2 py-1.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] cursor-pointer">4h</button>
+                            </div>
+                            <button onclick="resetTimer()" title="Reset Studio Timer"
+                                class="tactile-btn font-mono text-xs font-bold px-2.5 py-1.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] cursor-pointer">
+                                ZERO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Lockdown Toggle Button -->
+                    <div class="md:col-span-5 no-print">
+                        <button id="btn-toggle-lockdown" onclick="toggleStudioLockdown()"
+                            class="tactile-btn w-full py-4 px-4 rounded border-2 border-emerald-500 bg-emerald-600 hover:bg-emerald-500 text-black font-mono font-extrabold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-2.5 cursor-pointer">
+                            <span id="lockdown-btn-icon" class="text-lg">🔒</span>
+                            <span id="lockdown-btn-text">ENGAGE STUDIO CONTAINMENT</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 03: CONTROLLED COOLDOWN & DECONTAMINATION -->
+        <section id="phase-03-card" class="industrial-card rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-sky-500 text-black">PHASE 03</span>
+                    <div>
+                        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">CONTROLLED COOLDOWN &amp; DECONTAMINATION</h2>
+                        <p class="text-xs opacity-75">Post-painting sensory off-ramp (10–15 min cap) • Close loops cleanly</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="phase-03-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded inset-well text-amber-500">
+                        STANDBY
+                    </span>
+                    <button onclick="openAddModal('phase03')" class="no-print tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-amber-500 cursor-pointer">
+                        + STEP
+                    </button>
+                </div>
+            </div>
+            <div id="list-phase03" class="divide-y divide-[var(--border-color)]">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PHASE 04: AUXILIARY SYSTEMS (HIGH ENERGY / WEEKLY OVERHAUL) -->
+        <section id="phase-04-card" class="industrial-card rounded-md overflow-hidden transition-opacity duration-200">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-purple-500 text-black">PHASE 04</span>
+                    <div>
+                        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide flex items-center gap-2">
+                            AUXILIARY SYSTEMS
+                            <span id="aux-bypass-tag" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-neutral-700 text-neutral-300 uppercase">
+                                BYPASSED IN CURRENT MODE
+                            </span>
+                        </h2>
+                        <p class="text-xs opacity-75">Weekly &amp; high-output maintenance • Active in 100% Full Power mode or on-demand</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button id="btn-toggle-aux" onclick="toggleAuxExpand()"
+                        class="tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] cursor-pointer">
+                        EXPAND
+                    </button>
+                    <button onclick="openAddModal('phase04')"
+                        class="tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-amber-500 cursor-pointer">
+                        + STEP
+                    </button>
+                </div>
+            </div>
+            <div id="list-phase04" class="divide-y divide-[var(--border-color)]">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- GUARDED CYCLE RESET & SYSTEM CONTROLS -->
+        <footer class="industrial-card rounded-md p-4 sm:p-5 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="font-mono text-xs font-bold uppercase tracking-wider opacity-80">DAILY CYCLE TERMINATION // GUARDED SWITCH</div>
+                    <p class="text-xs opacity-70 mt-0.5">Clears all verified checkmarks and resets studio chronometer for a fresh operational day.</p>
+                </div>
+
+                <!-- Guarded Switch Mechanism -->
+                <div class="flex items-center gap-2.5 self-start sm:self-center">
+                    <button id="btn-guard-cover" onclick="toggleResetGuard()"
+                        class="tactile-btn font-mono text-xs font-bold px-3 py-2.5 rounded border-2 border-amber-500/70 bg-[var(--bg-inset)] text-amber-500 cursor-pointer flex items-center gap-1.5">
+                        <span id="guard-status-icon">🛡️</span>
+                        <span id="guard-status-text">LIFT GUARD</span>
+                    </button>
+
+                    <button id="btn-reset-cycle" onclick="executeCycleReset()" disabled
+                        class="tactile-btn font-mono text-xs font-extrabold px-4 py-2.5 rounded border-2 border-neutral-600 bg-neutral-800 text-neutral-500 cursor-not-allowed transition-all uppercase">
+                        RESET CYCLE
+                    </button>
+                </div>
+            </div>
+            <div id="reset-guard-warning" class="hidden mt-3 pt-2 border-t border-[var(--border-color)] flex items-center justify-between">
+                <span class="font-mono text-xs text-red-400 font-bold">⚠ SAFETY COVER OPEN — READY TO CLEAR ALL CHECKMARKS</span>
+                <button onclick="restoreDefaults()" class="font-mono text-[11px] underline opacity-65 hover:opacity-100 cursor-pointer">
+                    Restore Factory Default Steps
+                </button>
+            </div>
+        </footer>
+    </main>
+
+    <!-- MODAL: ADD / EDIT PROTOCOL STEP -->
+    <div id="step-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+        <div class="industrial-card w-full max-w-md rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex items-center justify-between bg-black/20">
+                <h3 id="modal-title" class="font-mono text-sm font-extrabold uppercase tracking-wider">ADD PROTOCOL STEP</h3>
+                <button onclick="closeStepModal()" class="font-mono text-sm px-2 py-0.5 rounded hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <form id="step-form" onsubmit="saveStepForm(event)" class="p-4 space-y-4">
+                <input type="hidden" id="edit-step-id">
+                <input type="hidden" id="edit-step-phase">
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">STEP ACTION / DIRECTIVE</label>
+                    <input type="text" id="input-step-label" required maxlength="120" placeholder="e.g., Clear palette knife & mineral spirits jar"
+                        class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">PHYSICAL ANCHOR NOTE (OPTIONAL)</label>
+                    <input type="text" id="input-step-note" maxlength="100" placeholder="e.g., 60 sec max — visual cue only"
+                        class="w-full px-3 py-2 rounded inset-well font-mono text-xs focus:outline-none focus:border-amber-500">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">MINIMUM REQUIRED ENERGY TIER</label>
+                    <select id="input-step-tier" class="w-full px-3 py-2.5 rounded inset-well font-mono text-xs font-bold focus:outline-none focus:border-amber-500">
+                        <option value="scram">25% SCRAM — Essential Survival Anchor (Always Active)</option>
+                        <option value="nominal" selected>75% NOMINAL — Standard Daily Anchor</option>
+                        <option value="full">100% FULL POWER — High-Energy / Overhaul Only</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-color)]">
+                    <button type="button" onclick="closeStepModal()"
+                        class="tactile-btn font-mono text-xs font-bold px-4 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] cursor-pointer">
+                        CANCEL
+                    </button>
+                    <button type="submit"
+                        class="tactile-btn font-mono text-xs font-extrabold px-4 py-2 rounded border border-amber-400 bg-amber-500 text-black cursor-pointer">
+                        COMMIT STEP
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD / EDIT PASSIVE BACKGROUND LOOP -->
+    <div id="passive-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+        <div class="industrial-card w-full max-w-md rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex items-center justify-between bg-black/20">
+                <h3 id="passive-modal-title" class="font-mono text-sm font-extrabold uppercase tracking-wider">ADD PASSIVE BACKGROUND LOOP</h3>
+                <button onclick="closePassiveModal()" class="font-mono text-sm px-2 py-0.5 rounded hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <form id="passive-form" onsubmit="savePassiveForm(event)" class="p-4 space-y-4">
+                <input type="hidden" id="edit-passive-id">
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">APPLIANCE / PASSIVE LOOP NAME</label>
+                    <input type="text" id="input-passive-label" required maxlength="100" placeholder="e.g., Dishwasher Sanitize Cycle"
+                        class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-teal-400">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">PASSIVE RUN DURATION (MINUTES)</label>
+                    <input type="number" id="input-passive-minutes" required min="1" max="720" value="90"
+                        class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-teal-400">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">POST-CYCLE OFFLOAD DIRECTIVE (OPTIONAL)</label>
+                    <input type="text" id="input-passive-offload" maxlength="120" placeholder="e.g., Transfer laundry to drying rack"
+                        class="w-full px-3 py-2 rounded inset-well font-mono text-xs focus:outline-none focus:border-teal-400">
+                    <p class="font-mono text-[11px] opacity-65 mt-1">Automatically queues into Phase 03 Cooldown when cycle completes.</p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-color)]">
+                    <button type="button" onclick="closePassiveModal()"
+                        class="tactile-btn font-mono text-xs font-bold px-4 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] cursor-pointer">
+                        CANCEL
+                    </button>
+                    <button type="submit"
+                        class="tactile-btn font-mono text-xs font-extrabold px-4 py-2 rounded border border-teal-400 bg-teal-500 text-black cursor-pointer">
+                        COMMIT LOOP
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toast-banner" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div class="industrial-card px-4 py-2.5 rounded border-l-4 border-l-emerald-500 font-mono text-xs font-bold shadow-xl">
+            <span id="toast-message">SYSTEM UPDATED</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * UNIT-01 STUDIO CONTAINMENT & OPERATIONS CHECKLIST
+         * Architecture: Single-file state-driven industrial control panel with Web Audio synthesis
+         * and automatic localStorage persistence.
+         */
+
+        const STORAGE_KEY = 'unit01_studio_reactor_v1';
+
+        const DEFAULT_TASKS = [
+            // PHASE 01: PRE-STARTUP & CONTAINMENT (MORNING PHYSICAL ANCHORS)
+            {
+                id: 'p1-1',
+                phase: 'phase01',
+                label: 'Prepare morning coffee for partner & hydrate (full water vessel)',
+                note: 'Primary morning anchor & hydration check before studio entry',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p1-2',
+                phase: 'phase01',
+                label: 'Load & run dishwasher in the morning (Initiate AUX-04)',
+                note: '90m passive cycle — runs silently while you paint',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p1-3',
+                phase: 'phase01',
+                label: 'Run Roomba in one room (Initiate AUX-03)',
+                note: '30m passive cycle — close room door & let it run during studio block',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p1-4',
+                phase: 'phase01',
+                label: 'Open studio blinds & prep easel / palette perimeter',
+                note: 'Establish natural light baseline & clear floor trip hazards',
+                tier: 'nominal',
+                checked: false
+            },
+
+            // PHASE 03: CONTROLLED COOLDOWN & DECONTAMINATION (POST-PAINTING RESET)
+            {
+                id: 'p3-1',
+                phase: 'phase03',
+                label: 'Brush wash, solvent jar containment & seal working palette',
+                note: 'Core tool protection — prevents dried pigment & fume off-gassing',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p3-2',
+                phase: 'phase03',
+                label: 'Empty dishwasher and put dishes away',
+                note: 'Offload morning AUX-04 cycle so sink stays open for tomorrow',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p3-3',
+                phase: 'phase03',
+                label: 'Clean kitchen counters and sink',
+                note: 'Quick wipe-down — visual kitchen reset',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p3-4',
+                phase: 'phase03',
+                label: 'Pack trash can and insert a new liner',
+                note: 'Tie off full bag & stage fresh liner immediately',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p3-5',
+                phase: 'phase03',
+                label: 'Pick up studio clutter (5-min surface & floor sweep)',
+                note: 'Containment perimeter reset before closing studio door',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p3-6',
+                phase: 'phase03',
+                label: 'Pick up bedroom clutter',
+                note: 'Quick reset — clothes to hamper, clear nightstand',
+                tier: 'full',
+                checked: false
+            },
+            {
+                id: 'p3-7',
+                phase: 'phase03',
+                label: 'Pick up office clutter',
+                note: 'Clear desk surface & stack loose papers/cables',
+                tier: 'full',
+                checked: false
+            },
+
+            // PHASE 04: AUXILIARY SYSTEMS (WEEKLY / HIGH-OUTPUT OVERHAUL)
+            {
+                id: 'p4-1',
+                phase: 'phase04',
+                label: 'Run laundry cycle (AUX-01 90m wash + AUX-02 180m dry)',
+                note: '2×/WK — Fire passive loops before Phase 02 Studio Containment',
+                cadence: '2×/WK',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p4-2',
+                phase: 'phase04',
+                label: 'Fold laundry',
+                note: '2×/WK — Pair with podcast/music during post-painting off-ramp',
+                cadence: '2×/WK',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p4-3',
+                phase: 'phase04',
+                label: 'Put away laundry',
+                note: '2×/WK — Clear hamper/bed surface immediately after folding',
+                cadence: '2×/WK',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p4-4',
+                phase: 'phase04',
+                label: 'Shave head and beard',
+                note: '2×/WK — Personal maintenance & sensory reset',
+                cadence: '2×/WK',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p4-5',
+                phase: 'phase04',
+                label: 'Dust surfaces',
+                note: '2×/WK — Shelves, desks & ledges before running Roomba',
+                cadence: '2×/WK',
+                tier: 'full',
+                checked: false
+            },
+            {
+                id: 'p4-6',
+                phase: 'phase04',
+                label: 'Damp-mop studio & apartment hard floors',
+                note: 'Removes fine dried pigment dust & lint',
+                tier: 'full',
+                checked: false
+            },
+            {
+                id: 'p4-7',
+                phase: 'phase04',
+                label: 'Refresh bed linens & studio hand towels',
+                note: 'Sensory reset',
+                tier: 'full',
+                checked: false
+            },
+            {
+                id: 'p4-8',
+                phase: 'phase04',
+                label: 'Pigment, medium, gesso & canvas stock inventory check',
+                note: 'Log low supplies before running out mid-painting',
+                tier: 'full',
+                checked: false
+            }
+        ];
+
+        const DEFAULT_PASSIVE_LOOPS = [
+            {
+                id: 'loop-laundry-90',
+                label: 'Washing Machine Laundry',
+                durationMinutes: 90,
+                offloadTaskLabel: 'Transfer washed laundry to dryer / drying rack',
+                status: 'standby', // 'standby' | 'running' | 'complete'
+                endTimestamp: null,
+                offloadQueued: false
+            },
+            {
+                id: 'loop-dryer-180',
+                label: 'Dryer',
+                durationMinutes: 180,
+                offloadTaskLabel: 'Unload dry laundry (fold or basket)',
+                status: 'standby',
+                endTimestamp: null,
+                offloadQueued: false
+            },
+            {
+                id: 'loop-roomba-30',
+                label: 'Roomba Vacuum (1 Room)',
+                durationMinutes: 30,
+                offloadTaskLabel: 'Dock Roomba & empty dustbin',
+                status: 'standby',
+                endTimestamp: null,
+                offloadQueued: false
+            },
+            {
+                id: 'loop-dishwasher-90',
+                label: 'Dishwasher',
+                durationMinutes: 90,
+                offloadTaskLabel: 'Empty dishwasher and put dishes away',
+                status: 'standby',
+                endTimestamp: null,
+                offloadQueued: false
+            }
+        ];
+
+        // Application State
+        let state = {
+            energyMode: 'nominal', // 'scram' | 'nominal' | 'full'
+            soundEnabled: true,
+            theme: 'console', // 'console' | 'manual'
+            lockdownActive: false,
+            auxExpanded: false,
+            tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+            passiveLoops: JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS)),
+            timer: {
+                mode: 'stopwatch', // 'stopwatch' | 'countdown'
+                elapsedSeconds: 0,
+                countdownTargetSeconds: 180 * 60,
+                remainingSeconds: 180 * 60,
+                running: false,
+                lastTickTimestamp: null
+            }
+        };
+
+        let resetGuardOpen = false;
+        let timerInterval = null;
+        let passiveInterval = null;
+        let audioCtx = null;
+
+        // ==========================================
+        // WEB AUDIO API: TACTILE SWITCH SYNTHESIS
+        // ==========================================
+        function playSwitchSound(type = 'toggle') {
+            if (!state.soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (type === 'check-on') {
+                    // Crisp two-tone relay engagement click
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.075);
+                } else if (type === 'check-off') {
+                    // Low mechanical release thud
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.055);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.075);
+                } else if (type === 'rotary') {
+                    // Heavy rotary selector detent clunk
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(110, now + 0.04);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.055);
+                } else if (type === 'lockdown') {
+                    // Heavy containment breaker clunk + confirmation tone
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.setValueAtTime(280, now + 0.05);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.17);
+                } else if (type === 'passive-done') {
+                    // Gentle, warm low-frequency reactor harmonic chime (AuDHD non-jarring)
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(330, now + 0.35);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.11, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.68);
+                } else {
+                    // Standard micro-switch click
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(640, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                }
+            } catch (e) {
+                // Ignore audio context restrictions if blocked
+            }
+        }
+
+        // ==========================================
+        // PERSISTENCE
+        // ==========================================
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('LocalStorage save failed:', e);
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    let loadedLoops = Array.isArray(parsed.passiveLoops)
+                        ? parsed.passiveLoops
+                        : JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
+
+                    // Migrate users who still have only the original single default loop
+                    if (
+                        loadedLoops.length === 1 &&
+                        loadedLoops[0].id === 'loop-laundry-90' &&
+                        loadedLoops[0].status === 'standby'
+                    ) {
+                        loadedLoops = JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
+                    }
+
+                    // Migrate default task list if user has not customized or checked off tasks yet
+                    const currentTasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
+                    const hasAnyChecked = currentTasks.some(t => t.checked);
+                    const hasCustomTasks = currentTasks.some(t => t.id.startsWith('custom-'));
+                    if (!hasAnyChecked && !hasCustomTasks && currentTasks.length < DEFAULT_TASKS.length) {
+                        parsed.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+                    }
+
+                    state = {
+                        ...state,
+                        ...parsed,
+                        passiveLoops: loadedLoops,
+                        timer: {
+                            ...state.timer,
+                            ...(parsed.timer || {})
+                        }
+                    };
+                    // Recover elapsed time if timer was running when tab closed
+                    if (state.timer.running && state.timer.lastTickTimestamp) {
+                        const deltaSec = Math.floor((Date.now() - state.timer.lastTickTimestamp) / 1000);
+                        if (deltaSec > 0) {
+                            if (state.timer.mode === 'stopwatch') {
+                                state.timer.elapsedSeconds += deltaSec;
+                            } else {
+                                state.timer.remainingSeconds = Math.max(0, state.timer.remainingSeconds - deltaSec);
+                            }
+                        }
+                        state.timer.lastTickTimestamp = Date.now();
+                    }
+                    // Check if any passive background loops finished while tab was closed
+                    reconcilePassiveLoops(true);
+                }
+            } catch (e) {
+                console.warn('Failed to load saved state, using defaults', e);
+            }
+        }
+
+        // ==========================================
+        // PASSIVE BACKGROUND LOOPS ENGINE
+        // ==========================================
+        function togglePassiveLoop(loopId) {
+            const loop = state.passiveLoops.find(l => l.id === loopId);
+            if (!loop) return;
+
+            if (loop.status === 'running') {
+                // Abort / Reset to Standby
+                loop.status = 'standby';
+                loop.endTimestamp = null;
+                playSwitchSound('check-off');
+                showToast(`PASSIVE LOOP ABORTED: ${loop.label.toUpperCase()}`);
+            } else if (loop.status === 'complete') {
+                // Acknowledge completion and reset loop to standby
+                loop.status = 'standby';
+                loop.endTimestamp = null;
+                loop.offloadQueued = false;
+                playSwitchSound('check-off');
+                showToast(`LOOP ACKNOWLEDGED & RESET: ${loop.label.toUpperCase()}`);
+            } else {
+                // Initiate passive cycle
+                loop.status = 'running';
+                loop.endTimestamp = Date.now() + loop.durationMinutes * 60 * 1000;
+                loop.offloadQueued = false;
+                playSwitchSound('check-on');
+                showToast(`PASSIVE CYCLE INITIATED (${loop.durationMinutes}m) — CLEAR TO PAINT`);
+                startPassiveInterval();
+            }
+
+            saveState();
+            renderPassiveLoops();
+        }
+
+        function queueOffloadToPhase03(loopId, silent = false) {
+            const loop = state.passiveLoops.find(l => l.id === loopId);
+            if (!loop || !loop.offloadTaskLabel) return;
+
+            const linkedTaskId = `offload-${loop.id}`;
+            const existing = state.tasks.find(t => t.id === linkedTaskId);
+
+            if (existing) {
+                existing.checked = false;
+                existing.label = loop.offloadTaskLabel;
+                existing.note = `Triggered by completed ${loop.label} (${loop.durationMinutes}m passive cycle)`;
+            } else {
+                state.tasks.unshift({
+                    id: linkedTaskId,
+                    phase: 'phase03',
+                    label: loop.offloadTaskLabel,
+                    note: `Triggered by completed ${loop.label} (${loop.durationMinutes}m passive cycle)`,
+                    tier: 'scram',
+                    checked: false,
+                    isOffloadHighlight: true
+                });
+            }
+
+            loop.offloadQueued = true;
+            if (!silent) {
+                playSwitchSound('check-on');
+                saveState();
+                renderAll();
+                showToast('OFFLOAD DIRECTIVE QUEUED IN PHASE 03 COOLDOWN');
+            }
+        }
+
+        function reconcilePassiveLoops(isBootRecovery = false) {
+            const now = Date.now();
+            let newlyCompleted = [];
+
+            state.passiveLoops.forEach(loop => {
+                if (loop.status === 'running' && loop.endTimestamp && now >= loop.endTimestamp) {
+                    loop.status = 'complete';
+                    loop.endTimestamp = null;
+                    newlyCompleted.push(loop);
+                    // Automatically stage offload step in Phase 03 if configured
+                    if (loop.offloadTaskLabel && !loop.offloadQueued) {
+                        queueOffloadToPhase03(loop.id, true);
+                    }
+                }
+            });
+
+            if (newlyCompleted.length > 0) {
+                saveState();
+                renderAll();
+                if (!isBootRecovery) {
+                    // Gentle, non-intrusive audio chime (even softer/restrained during Studio Lockdown)
+                    if (!state.lockdownActive) {
+                        playSwitchSound('passive-done');
+                        showToast(`PASSIVE CYCLE COMPLETE: ${newlyCompleted[0].label.toUpperCase()}`);
+                    } else {
+                        playSwitchSound('passive-done');
+                    }
+                }
+            }
+        }
+
+        function startPassiveInterval() {
+            if (passiveInterval) clearInterval(passiveInterval);
+            passiveInterval = setInterval(() => {
+                const hasRunning = state.passiveLoops.some(l => l.status === 'running');
+                if (!hasRunning) {
+                    clearInterval(passiveInterval);
+                    passiveInterval = null;
+                    return;
+                }
+                reconcilePassiveLoops(false);
+                renderPassiveLoops();
+            }, 1000);
+        }
+
+        function openPassiveModal(loopId = null) {
+            const modal = document.getElementById('passive-modal');
+            if (loopId) {
+                const loop = state.passiveLoops.find(l => l.id === loopId);
+                if (!loop) return;
+                document.getElementById('passive-modal-title').textContent = 'MODIFY PASSIVE BACKGROUND LOOP';
+                document.getElementById('edit-passive-id').value = loop.id;
+                document.getElementById('input-passive-label').value = loop.label;
+                document.getElementById('input-passive-minutes').value = loop.durationMinutes;
+                document.getElementById('input-passive-offload').value = loop.offloadTaskLabel || '';
+            } else {
+                document.getElementById('passive-modal-title').textContent = 'ADD PASSIVE BACKGROUND LOOP';
+                document.getElementById('edit-passive-id').value = '';
+                document.getElementById('input-passive-label').value = '';
+                document.getElementById('input-passive-minutes').value = 60;
+                document.getElementById('input-passive-offload').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('input-passive-label').focus(), 50);
+            playSwitchSound('toggle');
+        }
+
+        function closePassiveModal() {
+            const modal = document.getElementById('passive-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function savePassiveForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-passive-id').value;
+            const label = document.getElementById('input-passive-label').value.trim();
+            const durationMinutes = Math.max(1, Math.min(720, parseInt(document.getElementById('input-passive-minutes').value, 10) || 60));
+            const offloadTaskLabel = document.getElementById('input-passive-offload').value.trim();
+
+            if (!label) return;
+
+            if (id) {
+                const existing = state.passiveLoops.find(l => l.id === id);
+                if (existing) {
+                    existing.label = label;
+                    existing.durationMinutes = durationMinutes;
+                    existing.offloadTaskLabel = offloadTaskLabel;
+                    if (existing.status === 'running') {
+                        existing.endTimestamp = Date.now() + durationMinutes * 60 * 1000;
+                    }
+                }
+                showToast('PASSIVE LOOP UPDATED');
+            } else {
+                state.passiveLoops.push({
+                    id: 'loop-' + Date.now(),
+                    label,
+                    durationMinutes,
+                    offloadTaskLabel,
+                    status: 'standby',
+                    endTimestamp: null,
+                    offloadQueued: false
+                });
+                showToast('PASSIVE BACKGROUND LOOP ADDED');
+            }
+
+            playSwitchSound('check-on');
+            saveState();
+            closePassiveModal();
+            renderPassiveLoops();
+        }
+
+        function deletePassiveLoop(loopId) {
+            state.passiveLoops = state.passiveLoops.filter(l => l.id !== loopId);
+            playSwitchSound('check-off');
+            saveState();
+            renderPassiveLoops();
+            showToast('PASSIVE LOOP REMOVED');
+        }
+
+        // ==========================================
+        // ENERGY TIER LOGIC
+        // ==========================================
+        const TIER_WEIGHT = {
+            scram: 1,
+            nominal: 2,
+            full: 3
+        };
+
+        function isTaskActiveInCurrentMode(task) {
+            // During Refuel / Plant Inspection (0% power output), all maintenance & backlog tasks are active
+            if (state.energyMode === 'refuel') {
+                return true;
+            }
+            return TIER_WEIGHT[task.tier] <= TIER_WEIGHT[state.energyMode];
+        }
+
+        function setEnergyMode(mode) {
+            state.energyMode = mode;
+            if (mode === 'full' || mode === 'refuel') {
+                state.auxExpanded = true;
+            }
+            if (mode === 'refuel' && state.lockdownActive) {
+                state.lockdownActive = false;
+                state.timer.running = false;
+                state.timer.lastTickTimestamp = null;
+                stopTimerInterval();
+            }
+            playSwitchSound('rotary');
+            saveState();
+            renderAll();
+            const labels = {
+                scram: 'MODE: 25% SCRAM (SURVIVAL ANCHORS ONLY)',
+                nominal: 'MODE: 75% NOMINAL OPERATIONS',
+                full: 'MODE: 100% FULL POWER OVERHAUL',
+                refuel: 'MODE: 0% REFUEL & PLANT INSPECTION (MAINTENANCE ONLY)'
+            };
+            showToast(labels[mode]);
+        }
+
+        // ==========================================
+        // STUDIO LOCKDOWN & CHRONOMETER
+        // ==========================================
+        function toggleStudioLockdown() {
+            state.lockdownActive = !state.lockdownActive;
+            if (state.lockdownActive) {
+                state.timer.running = true;
+                state.timer.lastTickTimestamp = Date.now();
+                startTimerInterval();
+                playSwitchSound('lockdown');
+                showToast('STUDIO CONTAINMENT ENGAGED // DEEP WORK PROTECTED');
+            } else {
+                state.timer.running = false;
+                state.timer.lastTickTimestamp = null;
+                stopTimerInterval();
+                playSwitchSound('check-off');
+                showToast('CONTAINMENT RELEASED // READY FOR COOLDOWN');
+            }
+            saveState();
+            renderAll();
+        }
+
+        function setTimerMode(mode) {
+            state.timer.mode = mode;
+            playSwitchSound('toggle');
+            saveState();
+            renderTimerUI();
+        }
+
+        function setCountdownMinutes(mins) {
+            state.timer.countdownTargetSeconds = mins * 60;
+            state.timer.remainingSeconds = mins * 60;
+            playSwitchSound('toggle');
+            saveState();
+            renderTimerUI();
+        }
+
+        function resetTimer() {
+            state.timer.elapsedSeconds = 0;
+            state.timer.remainingSeconds = state.timer.countdownTargetSeconds;
+            if (state.timer.running) {
+                state.timer.lastTickTimestamp = Date.now();
+            }
+            playSwitchSound('check-off');
+            saveState();
+            renderTimerUI();
+            showToast('CHRONOMETER ZEROED');
+        }
+
+        function startTimerInterval() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!state.timer.running) return;
+                const now = Date.now();
+                const delta = state.timer.lastTickTimestamp ? Math.floor((now - state.timer.lastTickTimestamp) / 1000) : 1;
+                if (delta >= 1) {
+                    state.timer.lastTickTimestamp = now;
+                    if (state.timer.mode === 'stopwatch') {
+                        state.timer.elapsedSeconds += delta;
+                    } else {
+                        state.timer.remainingSeconds = Math.max(0, state.timer.remainingSeconds - delta);
+                    }
+                    saveState();
+                    renderTimerUI();
+                }
+            }, 500);
+        }
+
+        function stopTimerInterval() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function formatSeconds(totalSec) {
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+        }
+
+        // ==========================================
+        // CHECKLIST CRUD & INTERACTION
+        // ==========================================
+        function toggleTask(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            task.checked = !task.checked;
+            playSwitchSound(task.checked ? 'check-on' : 'check-off');
+            saveState();
+            renderAll();
+        }
+
+        function deleteTask(taskId) {
+            state.tasks = state.tasks.filter(t => t.id !== taskId);
+            playSwitchSound('check-off');
+            saveState();
+            renderAll();
+            showToast('PROTOCOL STEP REMOVED');
+        }
+
+        function openAddModal(phase) {
+            document.getElementById('modal-title').textContent = 'ADD PROTOCOL STEP';
+            document.getElementById('edit-step-id').value = '';
+            document.getElementById('edit-step-phase').value = phase;
+            document.getElementById('input-step-label').value = '';
+            document.getElementById('input-step-note').value = '';
+            document.getElementById('input-step-tier').value = phase === 'phase04' ? 'full' : 'nominal';
+
+            const modal = document.getElementById('step-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('input-step-label').focus(), 50);
+            playSwitchSound('toggle');
+        }
+
+        function openEditModal(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            document.getElementById('modal-title').textContent = 'MODIFY PROTOCOL STEP';
+            document.getElementById('edit-step-id').value = task.id;
+            document.getElementById('edit-step-phase').value = task.phase;
+            document.getElementById('input-step-label').value = task.label;
+            document.getElementById('input-step-note').value = task.note || '';
+            document.getElementById('input-step-tier').value = task.tier;
+
+            const modal = document.getElementById('step-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('input-step-label').focus(), 50);
+            playSwitchSound('toggle');
+        }
+
+        function closeStepModal() {
+            const modal = document.getElementById('step-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveStepForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-step-id').value;
+            const phase = document.getElementById('edit-step-phase').value;
+            const label = document.getElementById('input-step-label').value.trim();
+            const note = document.getElementById('input-step-note').value.trim();
+            const tier = document.getElementById('input-step-tier').value;
+
+            if (!label) return;
+
+            if (id) {
+                const existing = state.tasks.find(t => t.id === id);
+                if (existing) {
+                    existing.label = label;
+                    existing.note = note;
+                    existing.tier = tier;
+                }
+                showToast('PROTOCOL DIRECTIVE UPDATED');
+            } else {
+                state.tasks.push({
+                    id: 'custom-' + Date.now(),
+                    phase,
+                    label,
+                    note,
+                    tier,
+                    checked: false
+                });
+                showToast('NEW PROTOCOL STEP ADDED');
+            }
+
+            playSwitchSound('check-on');
+            saveState();
+            closeStepModal();
+            renderAll();
+        }
+
+        // ==========================================
+        // AUXILIARY EXPAND, THEME, AUDIO & RESET GUARD
+        // ==========================================
+        function toggleAuxExpand() {
+            state.auxExpanded = !state.auxExpanded;
+            playSwitchSound('toggle');
+            saveState();
+            renderAll();
+        }
+
+        function toggleAudio() {
+            state.soundEnabled = !state.soundEnabled;
+            if (state.soundEnabled) playSwitchSound('check-on');
+            saveState();
+            renderHeaderControls();
+            showToast(state.soundEnabled ? 'TACTILE AUDIO ENABLED' : 'TACTILE AUDIO MUTED');
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'console' ? 'manual' : 'console';
+            playSwitchSound('rotary');
+            saveState();
+            applyTheme();
+            renderHeaderControls();
+        }
+
+        function applyTheme() {
+            if (state.theme === 'manual') {
+                document.body.classList.add('theme-manual');
+            } else {
+                document.body.classList.remove('theme-manual');
+            }
+        }
+
+        function toggleResetGuard() {
+            resetGuardOpen = !resetGuardOpen;
+            playSwitchSound(resetGuardOpen ? 'rotary' : 'check-off');
+
+            const guardBtn = document.getElementById('btn-guard-cover');
+            const guardText = document.getElementById('guard-status-text');
+            const resetBtn = document.getElementById('btn-reset-cycle');
+            const warnRow = document.getElementById('reset-guard-warning');
+
+            if (resetGuardOpen) {
+                guardText.textContent = 'CLOSE GUARD';
+                guardBtn.classList.add('bg-amber-500/20');
+                resetBtn.disabled = false;
+                resetBtn.className = 'tactile-btn font-mono text-xs font-extrabold px-4 py-2.5 rounded border-2 border-red-500 bg-red-600 hover:bg-red-500 text-white cursor-pointer transition-all uppercase';
+                warnRow.classList.remove('hidden');
+            } else {
+                guardText.textContent = 'LIFT GUARD';
+                guardBtn.classList.remove('bg-amber-500/20');
+                resetBtn.disabled = true;
+                resetBtn.className = 'tactile-btn font-mono text-xs font-extrabold px-4 py-2.5 rounded border-2 border-neutral-600 bg-neutral-800 text-neutral-500 cursor-not-allowed transition-all uppercase';
+                warnRow.classList.add('hidden');
+            }
+        }
+
+        function executeCycleReset() {
+            if (!resetGuardOpen) return;
+            state.tasks.forEach(t => t.checked = false);
+            state.passiveLoops.forEach(l => {
+                l.status = 'standby';
+                l.endTimestamp = null;
+                l.offloadQueued = false;
+            });
+            state.lockdownActive = false;
+            state.timer.running = false;
+            state.timer.elapsedSeconds = 0;
+            state.timer.remainingSeconds = state.timer.countdownTargetSeconds;
+            state.timer.lastTickTimestamp = null;
+            stopTimerInterval();
+
+            playSwitchSound('lockdown');
+            toggleResetGuard(); // Re-engage safety cover
+            saveState();
+            renderAll();
+            showToast('CYCLE RESET COMPLETE // ALL SYSTEMS STANDBY');
+        }
+
+        function restoreDefaults() {
+            state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+            state.passiveLoops = JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
+            playSwitchSound('rotary');
+            if (resetGuardOpen) toggleResetGuard();
+            saveState();
+            renderAll();
+            showToast('FACTORY PROTOCOL STEPS RESTORED');
+        }
+
+        // ==========================================
+        // UI RENDERING
+        // ==========================================
+        function renderAll() {
+            applyTheme();
+            renderHeaderControls();
+            renderEnergySelector();
+            renderPhaseList('phase01', 'list-phase01', 'phase-01-badge');
+            renderPassiveLoops();
+            renderPhaseList('phase03', 'list-phase03', 'phase-03-badge');
+            renderPhase04();
+            renderLockdownSection();
+            renderTimerUI();
+            renderOverallTelemetry();
+        }
+
+        function renderPassiveLoops() {
+            const container = document.getElementById('list-passive-loops');
+            const activeBadge = document.getElementById('passive-active-badge');
+            if (!container) return;
+
+            const runningCount = state.passiveLoops.filter(l => l.status === 'running').length;
+            if (runningCount > 0) {
+                activeBadge.textContent = `${runningCount} RUNNING`;
+                activeBadge.classList.remove('hidden');
+            } else {
+                activeBadge.classList.add('hidden');
+            }
+
+            if (state.passiveLoops.length === 0) {
+                container.innerHTML = `<div class="col-span-full p-4 font-mono text-xs opacity-60 text-center">NO PASSIVE BACKGROUND LOOPS CONFIGURED.</div>`;
+                return;
+            }
+
+            const now = Date.now();
+            container.innerHTML = state.passiveLoops.map((loop, idx) => {
+                const auxCode = `AUX-${String(idx + 1).padStart(2, '0')}`;
+                const totalSec = loop.durationMinutes * 60;
+                let remainingSec = totalSec;
+                let pctComplete = 0;
+
+                if (loop.status === 'running' && loop.endTimestamp) {
+                    remainingSec = Math.max(0, Math.ceil((loop.endTimestamp - now) / 1000));
+                    pctComplete = Math.min(100, Math.max(0, Math.round(((totalSec - remainingSec) / totalSec) * 100)));
+                } else if (loop.status === 'complete') {
+                    remainingSec = 0;
+                    pctComplete = 100;
+                }
+
+                // Segmented 10-block industrial progress gauge
+                const filledSegments = Math.round(pctComplete / 10);
+                let segmentsHTML = '';
+                for (let i = 0; i < 10; i++) {
+                    let segClass = 'bg-black/30 border border-[var(--border-color)]';
+                    if (loop.status === 'complete') {
+                        segClass = 'bg-emerald-500 border border-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.5)]';
+                    } else if (loop.status === 'running' && i < filledSegments) {
+                        segClass = 'bg-teal-400 border border-teal-300 shadow-[0_0_6px_rgba(45,212,191,0.45)]';
+                    }
+                    segmentsHTML += `<span class="h-2.5 flex-1 rounded-[1px] ${segClass}"></span>`;
+                }
+
+                // Status badge & Containment Shielding notice
+                let statusBadge = '';
+                let actionBtn = '';
+                let cardBorderClass = 'border-[var(--border-color)]';
+
+                if (loop.status === 'running') {
+                    cardBorderClass = 'border-teal-500/70';
+                    statusBadge = `<span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/50 tracking-wider">RUNNING</span>`;
+                    actionBtn = `
+                        <button onclick="togglePassiveLoop('${loop.id}')"
+                            class="tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-red-500/70 bg-red-500/15 hover:bg-red-500/25 text-red-400 cursor-pointer uppercase">
+                            ABORT
+                        </button>`;
+                } else if (loop.status === 'complete') {
+                    cardBorderClass = state.lockdownActive ? 'border-amber-500/70' : 'border-emerald-500/70';
+                    if (state.lockdownActive) {
+                        statusBadge = `<span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/50 tracking-wider">CONTAINMENT SHIELDED — OFFLOAD QUEUED</span>`;
+                    } else {
+                        statusBadge = `<span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 tracking-wider glow-green">COMPLETE</span>`;
+                    }
+                    actionBtn = `
+                        <button onclick="togglePassiveLoop('${loop.id}')"
+                            class="tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-emerald-400 bg-emerald-500 hover:bg-emerald-400 text-black cursor-pointer uppercase">
+                            RESET
+                        </button>`;
+                } else {
+                    statusBadge = `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-neutral-500/15 text-neutral-400 border border-neutral-500/30 tracking-wider">STANDBY</span>`;
+                    actionBtn = `
+                        <button onclick="togglePassiveLoop('${loop.id}')"
+                            class="tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-teal-400 bg-teal-500 hover:bg-teal-400 text-black cursor-pointer uppercase">
+                            INITIATE CYCLE
+                        </button>`;
+                }
+
+                const offloadLinkHTML = (loop.status === 'complete' && loop.offloadTaskLabel && !loop.offloadQueued)
+                    ? `<button onclick="queueOffloadToPhase03('${loop.id}')" class="no-print font-mono text-[10px] font-bold underline text-amber-400 hover:text-amber-300 cursor-pointer ml-1.5">+ Queue Phase 03</button>`
+                    : (loop.offloadQueued
+                        ? `<span class="font-mono text-[10px] text-emerald-400 ml-1.5">✓ Queued in Phase 03</span>`
+                        : '');
+
+                return `
+                    <div class="inset-well rounded p-3.5 border ${cardBorderClass} flex flex-col justify-between gap-3 transition-colors">
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40">
+                                        ${auxCode}
+                                    </span>
+                                    <span class="text-sm font-bold leading-tight">${escapeHTML(loop.label)}</span>
+                                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/25 border border-[var(--border-color)] opacity-80">
+                                        ${loop.durationMinutes}m
+                                    </span>
+                                </div>
+                                ${statusBadge}
+                            </div>
+
+                            <!-- Segmented Telemetry Progress Bar -->
+                            <div class="flex items-center gap-2.5">
+                                <div class="flex items-center gap-1 flex-1" aria-label="Cycle progress ${pctComplete}%">
+                                    ${segmentsHTML}
+                                </div>
+                                <span class="font-mono text-xs font-extrabold tabular-nums ${loop.status === 'running' ? 'text-teal-300' : loop.status === 'complete' ? 'text-emerald-400' : 'opacity-75'}">
+                                    ${formatSeconds(remainingSec)}
+                                </span>
+                            </div>
+
+                            ${loop.offloadTaskLabel ? `
+                                <div class="font-mono text-[11px] opacity-70 leading-snug">
+                                    <span>OFFLOAD: ${escapeHTML(loop.offloadTaskLabel)}</span>
+                                    ${offloadLinkHTML}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Tactile Mechanical Initiate/Abort/Reset Switch & Edit/Delete -->
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-color)]/60 no-print">
+                            ${actionBtn}
+                            <div class="flex items-center gap-1">
+                                <button onclick="openPassiveModal('${loop.id}')" title="Edit Passive Loop"
+                                    class="p-1.5 rounded hover:bg-white/10 opacity-60 hover:opacity-100 font-mono text-xs cursor-pointer">
+                                    ✎
+                                </button>
+                                <button onclick="deletePassiveLoop('${loop.id}')" title="Delete Passive Loop"
+                                    class="p-1.5 rounded hover:bg-red-500/20 text-red-400 opacity-60 hover:opacity-100 font-mono text-xs cursor-pointer">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function restoreDefaults() {
+            state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+            playSwitchSound('rotary');
+            if (resetGuardOpen) toggleResetGuard();
+            saveState();
+            renderAll();
+            showToast('FACTORY PROTOCOL STEPS RESTORED');
+        }
+
+        // ==========================================
+        // UI RENDERING
+        // ==========================================
+        function renderAll() {
+            applyTheme();
+            renderHeaderControls();
+            renderEnergySelector();
+            renderPhaseList('phase01', 'list-phase01', 'phase-01-badge');
+            renderPhaseList('phase03', 'list-phase03', 'phase-03-badge');
+            renderPhase04();
+            renderLockdownSection();
+            renderTimerUI();
+            renderOverallTelemetry();
+        }
+
+        function renderHeaderControls() {
+            document.getElementById('audio-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            document.getElementById('audio-label').textContent = state.soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+
+            document.getElementById('theme-icon').textContent = state.theme === 'console' ? '◐' : '📄';
+            document.getElementById('theme-label').textContent = state.theme === 'console' ? 'CONSOLE' : 'MANUAL';
+        }
+
+        function renderEnergySelector() {
+            const modes = ['scram', 'nominal', 'full'];
+            const activeColors = {
+                scram: { border: 'border-red-500', bg: 'bg-red-500/10', led: 'bg-red-500 shadow-[0_0_8px_#ef4444]' },
+                nominal: { border: 'border-amber-500', bg: 'bg-amber-500/10', led: 'bg-amber-500 shadow-[0_0_8px_#f59e0b]' },
+                full: { border: 'border-emerald-500', bg: 'bg-emerald-500/10', led: 'bg-emerald-500 shadow-[0_0_8px_#10b981]' }
+            };
+
+            modes.forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                const led = document.getElementById(`led-${m}`);
+                const isSelected = state.energyMode === m;
+
+                btn.classList.remove('border-red-500', 'border-amber-500', 'border-emerald-500', 'bg-red-500/10', 'bg-amber-500/10', 'bg-emerald-500/10', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65');
+                led.className = 'w-3 h-3 rounded-full border border-black/50';
+
+                if (isSelected) {
+                    btn.classList.add(activeColors[m].border, activeColors[m].bg);
+                    led.className += ' ' + activeColors[m].led;
+                } else {
+                    btn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65', 'hover:opacity-100');
+                    led.classList.add('bg-neutral-600');
+                }
+            });
+
+            // Update 0% Refuel / Plant Inspection selector
+            const refuelBtn = document.getElementById('mode-btn-refuel');
+            const refuelLed = document.getElementById('led-refuel');
+            const isRefuel = state.energyMode === 'refuel';
+            refuelBtn.classList.remove('border-sky-400', 'bg-sky-500', 'text-black', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75');
+            refuelLed.className = 'w-3 h-3 rounded-full border border-black/50 shrink-0';
+
+            if (isRefuel) {
+                refuelBtn.classList.add('border-sky-400', 'bg-sky-500', 'text-black');
+                refuelLed.classList.add('bg-sky-400', 'shadow-[0_0_8px_#38bdf8]');
+            } else {
+                refuelBtn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75', 'hover:opacity-100');
+                refuelLed.classList.add('bg-neutral-600');
+            }
+
+            const printNames = {
+                scram: 'SCRAM / LOW POWER (25% OUTPUT)',
+                nominal: 'NOMINAL OPERATIONS (75% OUTPUT)',
+                full: 'FULL POWER / OVERHAUL (100% OUTPUT)',
+                refuel: 'REFUEL & PLANT INSPECTION (0% OUTPUT — MAINTENANCE ONLY)'
+            };
+            document.getElementById('print-mode-label').textContent = printNames[state.energyMode];
+        }
+
+        function createTaskRowHTML(task) {
+            const isRequired = isTaskActiveInCurrentMode(task);
+            const tierBadgeConfig = {
+                scram: { label: '25% CORE', classes: 'bg-red-500/15 text-red-400 border-red-500/30' },
+                nominal: { label: '75% CORE', classes: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
+                full: { label: '100% MAX', classes: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' }
+            };
+            const badge = tierBadgeConfig[task.tier];
+
+            const rowOpacity = isRequired ? 'opacity-100' : 'opacity-45';
+            const statusStamp = task.checked
+                ? `<span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 tracking-wider">VERIFIED</span>`
+                : isRequired
+                    ? `<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-500/40 tracking-wider">STANDBY</span>`
+                    : `<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-neutral-500/15 text-neutral-400 border border-neutral-500/30 tracking-wider">BYPASSED</span>`;
+
+            return `
+                <div class="p-3.5 sm:px-4 flex items-start sm:items-center justify-between gap-3 transition-opacity ${rowOpacity} hover:bg-white/[0.02]">
+                    <div class="flex items-start gap-3.5 flex-1 min-w-0 cursor-pointer select-none" onclick="toggleTask('${task.id}')">
+                        <!-- Tactile Mechanical Rocker Switch -->
+                        <button type="button" aria-checked="${task.checked}" role="checkbox"
+                            class="print-checkbox mt-0.5 sm:mt-0 w-7 h-7 rounded shrink-0 border-2 flex items-center justify-center font-mono font-extrabold text-sm transition-all cursor-pointer ${
+                                task.checked
+                                    ? 'bg-emerald-500 border-emerald-400 text-black shadow-[0_0_10px_rgba(16,185,129,0.4)]'
+                                    : 'inset-well border-[var(--border-color)] text-transparent hover:border-amber-500'
+                            }">
+                            ✓
+                        </button>
+
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm sm:text-[15px] font-semibold leading-snug ${task.checked ? 'line-through opacity-60' : ''}">
+                                    ${escapeHTML(task.label)}
+                                </span>
+                                ${task.cadence ? `<span class="font-mono text-[10px] font-extrabold px-1.5 py-0.2 rounded border bg-purple-500/20 text-purple-300 border-purple-500/40">${escapeHTML(task.cadence)}</span>` : ''}
+                                <span class="font-mono text-[10px] font-bold px-1.5 py-0.2 rounded border ${badge.classes}">
+                                    ${badge.label}
+                                </span>
+                            </div>
+                            ${task.note ? `<div class="font-mono text-xs opacity-65 mt-0.5">${escapeHTML(task.note)}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Status Badge & Row Edit/Delete Actions -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="hidden sm:block">${statusStamp}</div>
+                        <div class="flex items-center gap-1 no-print">
+                            <button onclick="openEditModal('${task.id}')" title="Edit Step"
+                                class="p-1.5 rounded hover:bg-white/10 opacity-60 hover:opacity-100 font-mono text-xs cursor-pointer">
+                                ✎
+                            </button>
+                            <button onclick="deleteTask('${task.id}')" title="Delete Step"
+                                class="p-1.5 rounded hover:bg-red-500/20 text-red-400 opacity-60 hover:opacity-100 font-mono text-xs cursor-pointer">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPhaseList(phaseKey, containerId, badgeId) {
+            const container = document.getElementById(containerId);
+            const badge = document.getElementById(badgeId);
+            const phaseTasks = state.tasks.filter(t => t.phase === phaseKey);
+
+            // Sort active tasks first so low-spoon modes stay laser-focused
+            const sortedTasks = [...phaseTasks].sort((a, b) => {
+                const aAct = isTaskActiveInCurrentMode(a) ? 0 : 1;
+                const bAct = isTaskActiveInCurrentMode(b) ? 0 : 1;
+                return aAct - bAct;
+            });
+
+            if (sortedTasks.length === 0) {
+                container.innerHTML = `<div class="p-4 font-mono text-xs opacity-60 text-center">NO DIRECTIVES CONFIGURED FOR THIS SEQUENCE.</div>`;
+            } else {
+                container.innerHTML = sortedTasks.map(createTaskRowHTML).join('');
+            }
+
+            // Update phase readiness badge
+            const requiredTasks = phaseTasks.filter(isTaskActiveInCurrentMode);
+            const completedRequired = requiredTasks.filter(t => t.checked);
+
+            if (requiredTasks.length > 0 && completedRequired.length === requiredTasks.length) {
+                badge.textContent = 'VERIFIED // NOMINAL';
+                badge.className = 'font-mono text-xs font-extrabold px-2.5 py-1 rounded inset-well text-emerald-400 glow-green';
+            } else {
+                badge.textContent = `${completedRequired.length}/${requiredTasks.length} VERIFIED`;
+                badge.className = 'font-mono text-xs font-bold px-2.5 py-1 rounded inset-well text-amber-500';
+            }
+        }
+
+        function renderPhase04() {
+            const card = document.getElementById('phase-04-card');
+            const list = document.getElementById('list-phase04');
+            const bypassTag = document.getElementById('aux-bypass-tag');
+            const toggleBtn = document.getElementById('btn-toggle-aux');
+
+            const isFullPower = state.energyMode === 'full';
+            const isRefuel = state.energyMode === 'refuel';
+            const showBody = isFullPower || isRefuel || state.auxExpanded;
+
+            if (isRefuel) {
+                bypassTag.textContent = 'ACTIVE // REFUEL & INSPECTION';
+                bypassTag.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 uppercase';
+                card.classList.remove('opacity-75', 'opacity-85');
+            } else if (isFullPower) {
+                bypassTag.textContent = 'ACTIVE // FULL POWER';
+                bypassTag.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 uppercase';
+                card.classList.remove('opacity-75', 'opacity-85');
+            } else {
+                bypassTag.textContent = 'STANDBY // OPTIONAL IN CURRENT MODE';
+                bypassTag.className = 'font-mono text-[10px] px-1.5 py-0.5 rounded bg-neutral-700/60 text-neutral-300 uppercase';
+                card.classList.add('opacity-85');
+            }
+
+            toggleBtn.textContent = showBody ? 'COLLAPSE' : 'EXPAND';
+
+            if (showBody) {
+                list.classList.remove('hidden');
+                const auxTasks = state.tasks.filter(t => t.phase === 'phase04');
+                list.innerHTML = auxTasks.length
+                    ? auxTasks.map(createTaskRowHTML).join('')
+                    : `<div class="p-4 font-mono text-xs opacity-60 text-center">NO AUXILIARY SYSTEMS CONFIGURED.</div>`;
+            } else {
+                list.classList.add('hidden');
+            }
+        }
+
+        function renderLockdownSection() {
+            const card = document.getElementById('phase-02-card');
+            const banner = document.getElementById('lockdown-banner');
+            const refuelBanner = document.getElementById('refuel-standdown-banner');
+            const pill = document.getElementById('lockdown-status-pill');
+            const btn = document.getElementById('btn-toggle-lockdown');
+            const btnIcon = document.getElementById('lockdown-btn-icon');
+            const btnText = document.getElementById('lockdown-btn-text');
+            const isRefuel = state.energyMode === 'refuel';
+
+            if (isRefuel) {
+                refuelBanner.classList.remove('hidden');
+                card.classList.add('opacity-80');
+            } else {
+                refuelBanner.classList.add('hidden');
+                card.classList.remove('opacity-80');
+            }
+
+            if (state.lockdownActive) {
+                card.classList.add('lockdown-active', 'border-emerald-500');
+                banner.classList.remove('hidden');
+                pill.textContent = 'CONTAINMENT: LOCKED';
+                pill.className = 'font-mono text-xs font-extrabold px-3 py-1 rounded inset-well text-emerald-400 glow-green';
+
+                btn.className = 'tactile-btn w-full py-4 px-4 rounded border-2 border-amber-400 bg-amber-500 hover:bg-amber-400 text-black font-mono font-extrabold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-2.5 cursor-pointer';
+                btnIcon.textContent = '🔓';
+                btnText.textContent = 'RELEASE CONTAINMENT // COOLDOWN';
+            } else {
+                card.classList.remove('lockdown-active', 'border-emerald-500');
+                banner.classList.add('hidden');
+                pill.textContent = isRefuel ? 'CONTAINMENT: OFF-LINE (0%)' : 'CONTAINMENT: OPEN';
+                pill.className = isRefuel
+                    ? 'font-mono text-xs font-extrabold px-3 py-1 rounded inset-well text-sky-300'
+                    : 'font-mono text-xs font-extrabold px-3 py-1 rounded inset-well text-amber-500';
+
+                btn.className = 'tactile-btn w-full py-4 px-4 rounded border-2 border-emerald-500 bg-emerald-600 hover:bg-emerald-500 text-black font-mono font-extrabold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-2.5 cursor-pointer';
+                btnIcon.textContent = '🔒';
+                btnText.textContent = 'ENGAGE STUDIO CONTAINMENT';
+            }
+        }
+
+        function renderTimerUI() {
+            const display = document.getElementById('studio-timer-display');
+            const btnStopwatch = document.getElementById('btn-timer-stopwatch');
+            const btnCountdown = document.getElementById('btn-timer-countdown');
+            const presets = document.getElementById('countdown-presets');
+
+            if (state.timer.mode === 'stopwatch') {
+                display.textContent = formatSeconds(state.timer.elapsedSeconds);
+                btnStopwatch.className = 'font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer bg-amber-500 text-black';
+                btnCountdown.className = 'font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer opacity-70';
+                presets.classList.add('hidden');
+            } else {
+                display.textContent = formatSeconds(state.timer.remainingSeconds);
+                btnCountdown.className = 'font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer bg-amber-500 text-black';
+                btnStopwatch.className = 'font-mono text-[10px] font-bold px-2 py-0.5 cursor-pointer opacity-70';
+                presets.classList.remove('hidden');
+            }
+
+            if (state.lockdownActive) {
+                display.classList.add('text-emerald-400', 'glow-green');
+            } else {
+                display.classList.remove('text-emerald-400', 'glow-green');
+            }
+        }
+
+        function renderOverallTelemetry() {
+            const activeTasks = state.tasks.filter(isTaskActiveInCurrentMode);
+            const checkedActive = activeTasks.filter(t => t.checked);
+
+            document.getElementById('progress-counter').textContent = `${checkedActive.length} / ${activeTasks.length}`;
+
+            const stateBadge = document.getElementById('reactor-state-badge');
+            const led = document.getElementById('status-led');
+
+            // Determine global reactor operational status
+            const p1Tasks = state.tasks.filter(t => t.phase === 'phase01' && isTaskActiveInCurrentMode(t));
+            const p1Done = p1Tasks.every(t => t.checked);
+            const allDone = activeTasks.length > 0 && checkedActive.length === activeTasks.length;
+
+            if (state.lockdownActive) {
+                stateBadge.textContent = 'FULL POWER // STUDIO LOCKDOWN';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-emerald-400 glow-green';
+                led.className = 'w-4 h-4 rounded-sm bg-emerald-500 border border-black/40 shadow-[0_0_10px_#10b981]';
+            } else if (state.energyMode === 'refuel') {
+                stateBadge.textContent = 'REFUEL & INSPECTION // 0% OUTPUT (MAINTENANCE)';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-sky-300';
+                led.className = 'w-4 h-4 rounded-sm bg-sky-400 border border-black/40 shadow-[0_0_8px_#38bdf8]';
+            } else if (allDone) {
+                stateBadge.textContent = 'COLD SHUTDOWN // CYCLE COMPLETE';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-sky-400';
+                led.className = 'w-4 h-4 rounded-sm bg-sky-400 border border-black/40 shadow-[0_0_8px_#38bdf8]';
+            } else if (state.energyMode === 'scram') {
+                stateBadge.textContent = 'SCRAM // LOW-ENERGY CONSERVATION';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-red-400 glow-red';
+                led.className = 'w-4 h-4 rounded-sm bg-red-500 border border-black/40 shadow-[0_0_8px_#ef4444]';
+            } else if (p1Done) {
+                stateBadge.textContent = 'REACTOR READY // CLEAR FOR STUDIO';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-emerald-400 glow-green';
+                led.className = 'w-4 h-4 rounded-sm bg-emerald-500 border border-black/40';
+            } else {
+                stateBadge.textContent = 'STARTUP SEQUENCE // ANCHORING';
+                stateBadge.className = 'font-mono text-xs sm:text-sm font-extrabold tracking-wider uppercase text-amber-500 glow-amber';
+                led.className = 'w-4 h-4 rounded-sm bg-amber-500 border border-black/40';
+            }
+        }
+
+        // ==========================================
+        // UTILITIES
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return {
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                }[m];
+            });
+        }
+
+        function initDateDisplay() {
+            const now = new Date();
+            const formatted = now.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: '2-digit'
+            }).toUpperCase();
+            document.getElementById('date-display').textContent = formatted;
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeStepModal();
+                closePassiveModal();
+            }
+        });
+
+        // Boot sequence
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initDateDisplay();
+            if (state.timer.running) {
+                startTimerInterval();
+            }
+            if (state.passiveLoops.some(l => l.status === 'running')) {
+                startPassiveInterval();
+            }
+            renderAll();
+        });
+    </script>
+</body>
+</html>
