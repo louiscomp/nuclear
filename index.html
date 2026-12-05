@@ -320,7 +320,7 @@
                     <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-amber-500 text-black">PHASE 01</span>
                     <div>
                         <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">PRE-STARTUP &amp; CONTAINMENT</h2>
-                        <p class="text-xs opacity-75">Morning physical anchor (10–15 min cap) • Transition body into physical space</p>
+                        <p class="text-xs opacity-75">Morning physical anchor &amp; Meal 1 fueling • Transition body into physical space</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -349,7 +349,7 @@
                                 0 RUNNING
                             </span>
                         </h2>
-                        <p class="text-xs opacity-75">Fire-and-forget appliance cycles • Runs passively while you paint in Phase 02</p>
+                        <p class="text-xs opacity-75">Fire-and-forget appliance &amp; thermal cooking cycles • Runs passively while you paint in Phase 02</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 no-print">
@@ -390,7 +390,7 @@
                         ⚙ CORE DE-ENERGIZED FOR REFUEL &amp; PLANT INSPECTION (0% POWER OUTPUT)
                     </div>
                     <p class="text-xs opacity-85 mt-1">
-                        Painting generation is suspended today. All maintenance, laundry, cleaning, and backlog tasks in Phase 03 &amp; Phase 04 are unlocked for catch-up.
+                        Painting generation is suspended today. All maintenance, meal, external, and backlog tasks are unlocked for catch-up.
                     </p>
                 </div>
 
@@ -456,14 +456,14 @@
             </div>
         </section>
 
-        <!-- PHASE 03: CONTROLLED COOLDOWN & DECONTAMINATION -->
+        <!-- PHASE 03: CONTROLLED COOLDOWN, MEAL 2 & DECONTAMINATION -->
         <section id="phase-03-card" class="industrial-card rounded-md overflow-hidden">
             <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
                 <div class="flex items-center gap-2.5">
                     <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-sky-500 text-black">PHASE 03</span>
                     <div>
                         <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">CONTROLLED COOLDOWN &amp; DECONTAMINATION</h2>
-                        <p class="text-xs opacity-75">Post-painting sensory off-ramp (10–15 min cap) • Close loops cleanly</p>
+                        <p class="text-xs opacity-75">Post-painting off-ramp, Meal 2 fueling &amp; kitchen/perimeter reset</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -507,6 +507,32 @@
                 </div>
             </div>
             <div id="list-phase04" class="divide-y divide-[var(--border-color)]">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- PHASE 05: EXTERNAL OPERATIONS (OUTSIDE THE APARTMENT) -->
+        <section id="phase-05-card" class="industrial-card rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2 bg-black/15">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-orange-500 text-black">EXT OPS</span>
+                    <div>
+                        <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">
+                            EXTERNAL OPERATIONS // OFF-SITE PERIMETER
+                        </h2>
+                        <p class="text-xs opacity-75">Leaving the apartment: shopping, walks &amp; appointments • Batch to protect studio blocks</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="phase-05-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded inset-well text-amber-500">
+                        STANDBY
+                    </span>
+                    <button onclick="openAddModal('phase05')" class="no-print tactile-btn font-mono text-xs font-bold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-orange-400 cursor-pointer">
+                        + STEP
+                    </button>
+                </div>
+            </div>
+            <div id="list-phase05" class="divide-y divide-[var(--border-color)]">
                 <!-- Populated by JS -->
             </div>
         </section>
@@ -555,13 +581,13 @@
 
                 <div>
                     <label class="block font-mono text-xs font-bold uppercase mb-1.5">STEP ACTION / DIRECTIVE</label>
-                    <input type="text" id="input-step-label" required maxlength="120" placeholder="e.g., Clear palette knife & mineral spirits jar"
+                    <input type="text" id="input-step-label" required maxlength="120" placeholder="e.g., Grocery restock & produce run"
                         class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-amber-500">
                 </div>
 
                 <div>
                     <label class="block font-mono text-xs font-bold uppercase mb-1.5">PHYSICAL ANCHOR NOTE (OPTIONAL)</label>
-                    <input type="text" id="input-step-note" maxlength="100" placeholder="e.g., 60 sec max — visual cue only"
+                    <input type="text" id="input-step-note" maxlength="100" placeholder="e.g., Grab tote bag & list by door — 25 min cap"
                         class="w-full px-3 py-2 rounded inset-well font-mono text-xs focus:outline-none focus:border-amber-500">
                 </div>
 
@@ -600,19 +626,19 @@
 
                 <div>
                     <label class="block font-mono text-xs font-bold uppercase mb-1.5">APPLIANCE / PASSIVE LOOP NAME</label>
-                    <input type="text" id="input-passive-label" required maxlength="100" placeholder="e.g., Dishwasher Sanitize Cycle"
+                    <input type="text" id="input-passive-label" required maxlength="100" placeholder="e.g., Simmering / Baking Cycle"
                         class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-teal-400">
                 </div>
 
                 <div>
                     <label class="block font-mono text-xs font-bold uppercase mb-1.5">PASSIVE RUN DURATION (MINUTES)</label>
-                    <input type="number" id="input-passive-minutes" required min="1" max="720" value="90"
+                    <input type="number" id="input-passive-minutes" required min="1" max="720" value="45"
                         class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-teal-400">
                 </div>
 
                 <div>
                     <label class="block font-mono text-xs font-bold uppercase mb-1.5">POST-CYCLE OFFLOAD DIRECTIVE (OPTIONAL)</label>
-                    <input type="text" id="input-passive-offload" maxlength="120" placeholder="e.g., Transfer laundry to drying rack"
+                    <input type="text" id="input-passive-offload" maxlength="120" placeholder="e.g., Check & pull simmering/baking dish from heat/oven"
                         class="w-full px-3 py-2 rounded inset-well font-mono text-xs focus:outline-none focus:border-teal-400">
                     <p class="font-mono text-[11px] opacity-65 mt-1">Automatically queues into Phase 03 Cooldown when cycle completes.</p>
                 </div>
@@ -648,7 +674,7 @@
         const STORAGE_KEY = 'unit01_studio_reactor_v1';
 
         const DEFAULT_TASKS = [
-            // PHASE 01: PRE-STARTUP & CONTAINMENT (MORNING PHYSICAL ANCHORS)
+            // PHASE 01: PRE-STARTUP & CONTAINMENT (MORNING PHYSICAL ANCHORS & MEAL 1)
             {
                 id: 'p1-1',
                 phase: 'phase01',
@@ -681,13 +707,29 @@
                 tier: 'nominal',
                 checked: false
             },
+            {
+                id: 'p1-meal-1',
+                phase: 'phase01',
+                label: 'KITCHEN // Cook Meal 1 (Primary Fueling — breakfast/lunch)',
+                note: 'Low-friction staple or batch prep — use AUX-05 passive timer if simmering/baking',
+                tier: 'scram',
+                checked: false
+            },
 
-            // PHASE 03: CONTROLLED COOLDOWN & DECONTAMINATION (POST-PAINTING RESET)
+            // PHASE 03: CONTROLLED COOLDOWN, MEAL 2 & DECONTAMINATION
             {
                 id: 'p3-1',
                 phase: 'phase03',
                 label: 'Brush wash, solvent jar containment & seal working palette',
                 note: 'Core tool protection — prevents dried pigment & fume off-gassing',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p3-meal-2',
+                phase: 'phase03',
+                label: 'KITCHEN // Cook Meal 2 (Evening Fueling for you & partner)',
+                note: 'Post-containment thermal cycle — fire AUX-05 if slow-simmering or baking',
                 tier: 'scram',
                 checked: false
             },
@@ -703,7 +745,7 @@
                 id: 'p3-3',
                 phase: 'phase03',
                 label: 'Clean kitchen counters and sink',
-                note: 'Quick wipe-down — visual kitchen reset',
+                note: 'Quick wipe-down after Meal 2 — visual kitchen reset',
                 tier: 'nominal',
                 checked: false
             },
@@ -809,6 +851,32 @@
                 note: 'Log low supplies before running out mid-painting',
                 tier: 'full',
                 checked: false
+            },
+
+            // PHASE 05: EXTERNAL OPERATIONS (OUTSIDE THE APARTMENT)
+            {
+                id: 'p5-1',
+                phase: 'phase05',
+                label: 'Grocery & household shopping run',
+                note: 'Check pantry/fridge list & grab bags by door before exiting apartment',
+                tier: 'nominal',
+                checked: false
+            },
+            {
+                id: 'p5-2',
+                phase: 'phase05',
+                label: 'Outdoor walk / sensory decompression loop',
+                note: 'Step outside apartment perimeter for daylight, movement & eye rest',
+                tier: 'scram',
+                checked: false
+            },
+            {
+                id: 'p5-3',
+                phase: 'phase05',
+                label: 'Appointments & off-site errands (post, pharmacy, pickups)',
+                note: 'Batch external stops together so studio containment stays intact',
+                tier: 'full',
+                checked: false
             }
         ];
 
@@ -818,7 +886,7 @@
                 label: 'Washing Machine Laundry',
                 durationMinutes: 90,
                 offloadTaskLabel: 'Transfer washed laundry to dryer / drying rack',
-                status: 'standby', // 'standby' | 'running' | 'complete'
+                status: 'standby',
                 endTimestamp: null,
                 offloadQueued: false
             },
@@ -848,12 +916,21 @@
                 status: 'standby',
                 endTimestamp: null,
                 offloadQueued: false
+            },
+            {
+                id: 'loop-simmer-bake-45',
+                label: 'Simmering / Baking Thermal Cycle',
+                durationMinutes: 45,
+                offloadTaskLabel: 'Check & pull simmering/baking dish from heat/oven',
+                status: 'standby',
+                endTimestamp: null,
+                offloadQueued: false
             }
         ];
 
         // Application State
         let state = {
-            energyMode: 'nominal', // 'scram' | 'nominal' | 'full'
+            energyMode: 'nominal', // 'scram' | 'nominal' | 'full' | 'refuel'
             soundEnabled: true,
             theme: 'console', // 'console' | 'manual'
             lockdownActive: false,
@@ -894,7 +971,6 @@
                 const gain = audioCtx.createGain();
 
                 if (type === 'check-on') {
-                    // Crisp two-tone relay engagement click
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(520, now);
                     osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
@@ -905,7 +981,6 @@
                     osc.start(now);
                     osc.stop(now + 0.075);
                 } else if (type === 'check-off') {
-                    // Low mechanical release thud
                     osc.type = 'triangle';
                     osc.frequency.setValueAtTime(340, now);
                     osc.frequency.exponentialRampToValueAtTime(160, now + 0.055);
@@ -916,7 +991,6 @@
                     osc.start(now);
                     osc.stop(now + 0.075);
                 } else if (type === 'rotary') {
-                    // Heavy rotary selector detent clunk
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(220, now);
                     osc.frequency.exponentialRampToValueAtTime(110, now + 0.04);
@@ -927,7 +1001,6 @@
                     osc.start(now);
                     osc.stop(now + 0.055);
                 } else if (type === 'lockdown') {
-                    // Heavy containment breaker clunk + confirmation tone
                     osc.type = 'square';
                     osc.frequency.setValueAtTime(140, now);
                     osc.frequency.setValueAtTime(280, now + 0.05);
@@ -938,7 +1011,6 @@
                     osc.start(now);
                     osc.stop(now + 0.17);
                 } else if (type === 'passive-done') {
-                    // Gentle, warm low-frequency reactor harmonic chime (AuDHD non-jarring)
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(220, now);
                     osc.frequency.exponentialRampToValueAtTime(330, now + 0.35);
@@ -950,7 +1022,6 @@
                     osc.start(now);
                     osc.stop(now + 0.68);
                 } else {
-                    // Standard micro-switch click
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(640, now);
                     gain.gain.setValueAtTime(0.1, now);
@@ -966,8 +1037,19 @@
         }
 
         // ==========================================
-        // PERSISTENCE
+        // PERSISTENCE & SMART DEFAULT MERGE
         // ==========================================
+        function mergeNewDefaults(savedItems, defaultItems) {
+            const existingIds = new Set((savedItems || []).map(item => item.id));
+            const merged = [...(savedItems || [])];
+            defaultItems.forEach(defItem => {
+                if (!existingIds.has(defItem.id)) {
+                    merged.push(JSON.parse(JSON.stringify(defItem)));
+                }
+            });
+            return merged;
+        }
+
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -985,33 +1067,29 @@
                         ? parsed.passiveLoops
                         : JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
 
-                    // Migrate users who still have only the original single default loop
                     if (
                         loadedLoops.length === 1 &&
                         loadedLoops[0].id === 'loop-laundry-90' &&
                         loadedLoops[0].status === 'standby'
                     ) {
                         loadedLoops = JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
+                    } else {
+                        loadedLoops = mergeNewDefaults(loadedLoops, DEFAULT_PASSIVE_LOOPS);
                     }
 
-                    // Migrate default task list if user has not customized or checked off tasks yet
-                    const currentTasks = Array.isArray(parsed.tasks) ? parsed.tasks : [];
-                    const hasAnyChecked = currentTasks.some(t => t.checked);
-                    const hasCustomTasks = currentTasks.some(t => t.id.startsWith('custom-'));
-                    if (!hasAnyChecked && !hasCustomTasks && currentTasks.length < DEFAULT_TASKS.length) {
-                        parsed.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-                    }
+                    const mergedTasks = mergeNewDefaults(parsed.tasks, DEFAULT_TASKS);
 
                     state = {
                         ...state,
                         ...parsed,
+                        tasks: mergedTasks,
                         passiveLoops: loadedLoops,
                         timer: {
                             ...state.timer,
                             ...(parsed.timer || {})
                         }
                     };
-                    // Recover elapsed time if timer was running when tab closed
+
                     if (state.timer.running && state.timer.lastTickTimestamp) {
                         const deltaSec = Math.floor((Date.now() - state.timer.lastTickTimestamp) / 1000);
                         if (deltaSec > 0) {
@@ -1023,7 +1101,6 @@
                         }
                         state.timer.lastTickTimestamp = Date.now();
                     }
-                    // Check if any passive background loops finished while tab was closed
                     reconcilePassiveLoops(true);
                 }
             } catch (e) {
@@ -1039,20 +1116,17 @@
             if (!loop) return;
 
             if (loop.status === 'running') {
-                // Abort / Reset to Standby
                 loop.status = 'standby';
                 loop.endTimestamp = null;
                 playSwitchSound('check-off');
                 showToast(`PASSIVE LOOP ABORTED: ${loop.label.toUpperCase()}`);
             } else if (loop.status === 'complete') {
-                // Acknowledge completion and reset loop to standby
                 loop.status = 'standby';
                 loop.endTimestamp = null;
                 loop.offloadQueued = false;
                 playSwitchSound('check-off');
                 showToast(`LOOP ACKNOWLEDGED & RESET: ${loop.label.toUpperCase()}`);
             } else {
-                // Initiate passive cycle
                 loop.status = 'running';
                 loop.endTimestamp = Date.now() + loop.durationMinutes * 60 * 1000;
                 loop.offloadQueued = false;
@@ -1106,7 +1180,6 @@
                     loop.status = 'complete';
                     loop.endTimestamp = null;
                     newlyCompleted.push(loop);
-                    // Automatically stage offload step in Phase 03 if configured
                     if (loop.offloadTaskLabel && !loop.offloadQueued) {
                         queueOffloadToPhase03(loop.id, true);
                     }
@@ -1117,12 +1190,9 @@
                 saveState();
                 renderAll();
                 if (!isBootRecovery) {
-                    // Gentle, non-intrusive audio chime (even softer/restrained during Studio Lockdown)
+                    playSwitchSound('passive-done');
                     if (!state.lockdownActive) {
-                        playSwitchSound('passive-done');
                         showToast(`PASSIVE CYCLE COMPLETE: ${newlyCompleted[0].label.toUpperCase()}`);
-                    } else {
-                        playSwitchSound('passive-done');
                     }
                 }
             }
@@ -1156,7 +1226,7 @@
                 document.getElementById('passive-modal-title').textContent = 'ADD PASSIVE BACKGROUND LOOP';
                 document.getElementById('edit-passive-id').value = '';
                 document.getElementById('input-passive-label').value = '';
-                document.getElementById('input-passive-minutes').value = 60;
+                document.getElementById('input-passive-minutes').value = 45;
                 document.getElementById('input-passive-offload').value = '';
             }
 
@@ -1176,7 +1246,7 @@
             e.preventDefault();
             const id = document.getElementById('edit-passive-id').value;
             const label = document.getElementById('input-passive-label').value.trim();
-            const durationMinutes = Math.max(1, Math.min(720, parseInt(document.getElementById('input-passive-minutes').value, 10) || 60));
+            const durationMinutes = Math.max(1, Math.min(720, parseInt(document.getElementById('input-passive-minutes').value, 10) || 45));
             const offloadTaskLabel = document.getElementById('input-passive-offload').value.trim();
 
             if (!label) return;
@@ -1229,7 +1299,6 @@
         };
 
         function isTaskActiveInCurrentMode(task) {
-            // During Refuel / Plant Inspection (0% power output), all maintenance & backlog tasks are active
             if (state.energyMode === 'refuel') {
                 return true;
             }
@@ -1510,7 +1579,7 @@
             stopTimerInterval();
 
             playSwitchSound('lockdown');
-            toggleResetGuard(); // Re-engage safety cover
+            toggleResetGuard();
             saveState();
             renderAll();
             showToast('CYCLE RESET COMPLETE // ALL SYSTEMS STANDBY');
@@ -1537,9 +1606,66 @@
             renderPassiveLoops();
             renderPhaseList('phase03', 'list-phase03', 'phase-03-badge');
             renderPhase04();
+            renderPhaseList('phase05', 'list-phase05', 'phase-05-badge');
             renderLockdownSection();
             renderTimerUI();
             renderOverallTelemetry();
+        }
+
+        function renderHeaderControls() {
+            document.getElementById('audio-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+            document.getElementById('audio-label').textContent = state.soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+
+            document.getElementById('theme-icon').textContent = state.theme === 'console' ? '◐' : '📄';
+            document.getElementById('theme-label').textContent = state.theme === 'console' ? 'CONSOLE' : 'MANUAL';
+        }
+
+        function renderEnergySelector() {
+            const modes = ['scram', 'nominal', 'full'];
+            const activeColors = {
+                scram: { border: 'border-red-500', bg: 'bg-red-500/10', led: 'bg-red-500 shadow-[0_0_8px_#ef4444]' },
+                nominal: { border: 'border-amber-500', bg: 'bg-amber-500/10', led: 'bg-amber-500 shadow-[0_0_8px_#f59e0b]' },
+                full: { border: 'border-emerald-500', bg: 'bg-emerald-500/10', led: 'bg-emerald-500 shadow-[0_0_8px_#10b981]' }
+            };
+
+            modes.forEach(m => {
+                const btn = document.getElementById(`mode-btn-${m}`);
+                const led = document.getElementById(`led-${m}`);
+                const isSelected = state.energyMode === m;
+
+                btn.classList.remove('border-red-500', 'border-amber-500', 'border-emerald-500', 'bg-red-500/10', 'bg-amber-500/10', 'bg-emerald-500/10', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65');
+                led.className = 'w-3 h-3 rounded-full border border-black/50';
+
+                if (isSelected) {
+                    btn.classList.add(activeColors[m].border, activeColors[m].bg);
+                    led.className += ' ' + activeColors[m].led;
+                } else {
+                    btn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65', 'hover:opacity-100');
+                    led.classList.add('bg-neutral-600');
+                }
+            });
+
+            const refuelBtn = document.getElementById('mode-btn-refuel');
+            const refuelLed = document.getElementById('led-refuel');
+            const isRefuel = state.energyMode === 'refuel';
+            refuelBtn.classList.remove('border-sky-400', 'bg-sky-500', 'text-black', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75');
+            refuelLed.className = 'w-3 h-3 rounded-full border border-black/50 shrink-0';
+
+            if (isRefuel) {
+                refuelBtn.classList.add('border-sky-400', 'bg-sky-500', 'text-black');
+                refuelLed.classList.add('bg-sky-400', 'shadow-[0_0_8px_#38bdf8]');
+            } else {
+                refuelBtn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75', 'hover:opacity-100');
+                refuelLed.classList.add('bg-neutral-600');
+            }
+
+            const printNames = {
+                scram: 'SCRAM / LOW POWER (25% OUTPUT)',
+                nominal: 'NOMINAL OPERATIONS (75% OUTPUT)',
+                full: 'FULL POWER / OVERHAUL (100% OUTPUT)',
+                refuel: 'REFUEL & PLANT INSPECTION (0% OUTPUT — MAINTENANCE ONLY)'
+            };
+            document.getElementById('print-mode-label').textContent = printNames[state.energyMode];
         }
 
         function renderPassiveLoops() {
@@ -1575,7 +1701,6 @@
                     pctComplete = 100;
                 }
 
-                // Segmented 10-block industrial progress gauge
                 const filledSegments = Math.round(pctComplete / 10);
                 let segmentsHTML = '';
                 for (let i = 0; i < 10; i++) {
@@ -1588,7 +1713,6 @@
                     segmentsHTML += `<span class="h-2.5 flex-1 rounded-[1px] ${segClass}"></span>`;
                 }
 
-                // Status badge & Containment Shielding notice
                 let statusBadge = '';
                 let actionBtn = '';
                 let cardBorderClass = 'border-[var(--border-color)]';
@@ -1644,7 +1768,6 @@
                                 ${statusBadge}
                             </div>
 
-                            <!-- Segmented Telemetry Progress Bar -->
                             <div class="flex items-center gap-2.5">
                                 <div class="flex items-center gap-1 flex-1" aria-label="Cycle progress ${pctComplete}%">
                                     ${segmentsHTML}
@@ -1662,7 +1785,6 @@
                             ` : ''}
                         </div>
 
-                        <!-- Tactile Mechanical Initiate/Abort/Reset Switch & Edit/Delete -->
                         <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-color)]/60 no-print">
                             ${actionBtn}
                             <div class="flex items-center gap-1">
@@ -1679,87 +1801,6 @@
                     </div>
                 `;
             }).join('');
-        }
-
-        function restoreDefaults() {
-            state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-            playSwitchSound('rotary');
-            if (resetGuardOpen) toggleResetGuard();
-            saveState();
-            renderAll();
-            showToast('FACTORY PROTOCOL STEPS RESTORED');
-        }
-
-        // ==========================================
-        // UI RENDERING
-        // ==========================================
-        function renderAll() {
-            applyTheme();
-            renderHeaderControls();
-            renderEnergySelector();
-            renderPhaseList('phase01', 'list-phase01', 'phase-01-badge');
-            renderPhaseList('phase03', 'list-phase03', 'phase-03-badge');
-            renderPhase04();
-            renderLockdownSection();
-            renderTimerUI();
-            renderOverallTelemetry();
-        }
-
-        function renderHeaderControls() {
-            document.getElementById('audio-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
-            document.getElementById('audio-label').textContent = state.soundEnabled ? 'AUDIO: ON' : 'AUDIO: OFF';
-
-            document.getElementById('theme-icon').textContent = state.theme === 'console' ? '◐' : '📄';
-            document.getElementById('theme-label').textContent = state.theme === 'console' ? 'CONSOLE' : 'MANUAL';
-        }
-
-        function renderEnergySelector() {
-            const modes = ['scram', 'nominal', 'full'];
-            const activeColors = {
-                scram: { border: 'border-red-500', bg: 'bg-red-500/10', led: 'bg-red-500 shadow-[0_0_8px_#ef4444]' },
-                nominal: { border: 'border-amber-500', bg: 'bg-amber-500/10', led: 'bg-amber-500 shadow-[0_0_8px_#f59e0b]' },
-                full: { border: 'border-emerald-500', bg: 'bg-emerald-500/10', led: 'bg-emerald-500 shadow-[0_0_8px_#10b981]' }
-            };
-
-            modes.forEach(m => {
-                const btn = document.getElementById(`mode-btn-${m}`);
-                const led = document.getElementById(`led-${m}`);
-                const isSelected = state.energyMode === m;
-
-                btn.classList.remove('border-red-500', 'border-amber-500', 'border-emerald-500', 'bg-red-500/10', 'bg-amber-500/10', 'bg-emerald-500/10', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65');
-                led.className = 'w-3 h-3 rounded-full border border-black/50';
-
-                if (isSelected) {
-                    btn.classList.add(activeColors[m].border, activeColors[m].bg);
-                    led.className += ' ' + activeColors[m].led;
-                } else {
-                    btn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-65', 'hover:opacity-100');
-                    led.classList.add('bg-neutral-600');
-                }
-            });
-
-            // Update 0% Refuel / Plant Inspection selector
-            const refuelBtn = document.getElementById('mode-btn-refuel');
-            const refuelLed = document.getElementById('led-refuel');
-            const isRefuel = state.energyMode === 'refuel';
-            refuelBtn.classList.remove('border-sky-400', 'bg-sky-500', 'text-black', 'border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75');
-            refuelLed.className = 'w-3 h-3 rounded-full border border-black/50 shrink-0';
-
-            if (isRefuel) {
-                refuelBtn.classList.add('border-sky-400', 'bg-sky-500', 'text-black');
-                refuelLed.classList.add('bg-sky-400', 'shadow-[0_0_8px_#38bdf8]');
-            } else {
-                refuelBtn.classList.add('border-[var(--border-color)]', 'bg-[var(--bg-inset)]', 'opacity-75', 'hover:opacity-100');
-                refuelLed.classList.add('bg-neutral-600');
-            }
-
-            const printNames = {
-                scram: 'SCRAM / LOW POWER (25% OUTPUT)',
-                nominal: 'NOMINAL OPERATIONS (75% OUTPUT)',
-                full: 'FULL POWER / OVERHAUL (100% OUTPUT)',
-                refuel: 'REFUEL & PLANT INSPECTION (0% OUTPUT — MAINTENANCE ONLY)'
-            };
-            document.getElementById('print-mode-label').textContent = printNames[state.energyMode];
         }
 
         function createTaskRowHTML(task) {
@@ -1781,7 +1822,6 @@
             return `
                 <div class="p-3.5 sm:px-4 flex items-start sm:items-center justify-between gap-3 transition-opacity ${rowOpacity} hover:bg-white/[0.02]">
                     <div class="flex items-start gap-3.5 flex-1 min-w-0 cursor-pointer select-none" onclick="toggleTask('${task.id}')">
-                        <!-- Tactile Mechanical Rocker Switch -->
                         <button type="button" aria-checked="${task.checked}" role="checkbox"
                             class="print-checkbox mt-0.5 sm:mt-0 w-7 h-7 rounded shrink-0 border-2 flex items-center justify-center font-mono font-extrabold text-sm transition-all cursor-pointer ${
                                 task.checked
@@ -1805,7 +1845,6 @@
                         </div>
                     </div>
 
-                    <!-- Status Badge & Row Edit/Delete Actions -->
                     <div class="flex items-center gap-2 shrink-0">
                         <div class="hidden sm:block">${statusStamp}</div>
                         <div class="flex items-center gap-1 no-print">
@@ -1828,7 +1867,6 @@
             const badge = document.getElementById(badgeId);
             const phaseTasks = state.tasks.filter(t => t.phase === phaseKey);
 
-            // Sort active tasks first so low-spoon modes stay laser-focused
             const sortedTasks = [...phaseTasks].sort((a, b) => {
                 const aAct = isTaskActiveInCurrentMode(a) ? 0 : 1;
                 const bAct = isTaskActiveInCurrentMode(b) ? 0 : 1;
@@ -1841,7 +1879,6 @@
                 container.innerHTML = sortedTasks.map(createTaskRowHTML).join('');
             }
 
-            // Update phase readiness badge
             const requiredTasks = phaseTasks.filter(isTaskActiveInCurrentMode);
             const completedRequired = requiredTasks.filter(t => t.checked);
 
@@ -1966,7 +2003,6 @@
             const stateBadge = document.getElementById('reactor-state-badge');
             const led = document.getElementById('status-led');
 
-            // Determine global reactor operational status
             const p1Tasks = state.tasks.filter(t => t.phase === 'phase01' && isTaskActiveInCurrentMode(t));
             const p1Done = p1Tasks.every(t => t.checked);
             const allDone = activeTasks.length > 0 && checkedActive.length === activeTasks.length;
@@ -2034,7 +2070,6 @@
             document.getElementById('date-display').textContent = formatted;
         }
 
-        // Close modal on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeStepModal();
@@ -2042,7 +2077,6 @@
             }
         });
 
-        // Boot sequence
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
             initDateDisplay();
