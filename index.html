@@ -320,7 +320,7 @@
                     <span class="font-mono text-xs font-extrabold px-2 py-1 rounded bg-amber-500 text-black">PHASE 01</span>
                     <div>
                         <h2 class="font-mono text-sm sm:text-base font-bold uppercase tracking-wide">PRE-STARTUP &amp; CONTAINMENT</h2>
-                        <p class="text-xs opacity-75">Morning physical anchor &amp; Meal 1 fueling • Transition body into physical space</p>
+                        <p class="text-xs opacity-75">Morning physical anchor &amp; Meal 1 fueling • Operator physical initialization & perimeter staging</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -349,7 +349,7 @@
                                 0 RUNNING
                             </span>
                         </h2>
-                        <p class="text-xs opacity-75">Fire-and-forget appliance &amp; thermal cooking cycles • Runs passively while you paint in Phase 02</p>
+                        <p class="text-xs opacity-75">Fire-and-forget appliance &amp; thermal cooking cycles • Runs passively during Phase 02 criticality in Phase 02</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 no-print">
@@ -678,7 +678,7 @@
             {
                 id: 'p1-1',
                 phase: 'phase01',
-                label: 'Prepare morning coffee for partner & hydrate (full water vessel)',
+                label: 'Initiate morning coffee synthesis for unit CH1 & operator hydration (full water vessel)',
                 note: 'Primary morning anchor & hydration check before studio entry',
                 tier: 'scram',
                 checked: false
@@ -687,7 +687,7 @@
                 id: 'p1-2',
                 phase: 'phase01',
                 label: 'Load & run dishwasher in the morning (Initiate AUX-04)',
-                note: '90m passive cycle — runs silently while you paint',
+                note: '90m passive cycle — runs silently during Phase 02 criticality',
                 tier: 'scram',
                 checked: false
             },
@@ -710,7 +710,7 @@
             {
                 id: 'p1-meal-1',
                 phase: 'phase01',
-                label: 'KITCHEN // Cook Meal 1 (Primary Fueling — breakfast/lunch)',
+                label: 'KITCHEN // Execute Meal 1 thermal prep (Primary fueling — cycle 01)',
                 note: 'Low-friction staple or batch prep — use AUX-05 passive timer if simmering/baking',
                 tier: 'scram',
                 checked: false
@@ -728,7 +728,7 @@
             {
                 id: 'p3-meal-2',
                 phase: 'phase03',
-                label: 'KITCHEN // Cook Meal 2 (Evening Fueling for you & partner)',
+                label: 'KITCHEN // Execute Meal 2 thermal prep (Evening fueling for primary operator & unit CH1)',
                 note: 'Post-containment thermal cycle — fire AUX-05 if slow-simmering or baking',
                 tier: 'scram',
                 checked: false
@@ -814,7 +814,7 @@
                 id: 'p4-4',
                 phase: 'phase04',
                 label: 'Shave head and beard',
-                note: '2×/WK — Personal maintenance & sensory reset',
+                note: '2×/WK — Operator grooming & sensory baseline reset',
                 cadence: '2×/WK',
                 tier: 'nominal',
                 checked: false
@@ -1077,7 +1077,11 @@
                         loadedLoops = mergeNewDefaults(loadedLoops, DEFAULT_PASSIVE_LOOPS);
                     }
 
-                    const mergedTasks = mergeNewDefaults(parsed.tasks, DEFAULT_TASKS);
+                    const mergedTasks = mergeNewDefaults(parsed.tasks, DEFAULT_TASKS).map(t => ({
+                        ...t,
+                        label: (t.label || '').replace(/\bpartner\b/gi, 'unit CH1'),
+                        note: (t.note || '').replace(/\bpartner\b/gi, 'unit CH1')
+                    }));
 
                     state = {
                         ...state,
