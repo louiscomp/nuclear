@@ -453,6 +453,115 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- REACTOR CRITICALITY SUB-CONSOLE (ONLY VISIBLE WHEN STUDIO LOCKDOWN IS ENGAGED) -->
+                <div id="core-criticality-console" class="hidden mt-5 pt-5 border-t-2 border-emerald-500/60 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+                            <h3 class="font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-300 glow-green">
+                                CORE CRITICALITY OPERATIONS CONSOLE // STUDIO EXECUTION SUB-MODULES
+                            </h3>
+                        </div>
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase">
+                            ACTIVE ONLY IN CONTAINMENT
+                        </span>
+                    </div>
+
+                    <!-- PART 01: MATERIAL PREP & SUBSTRATE STAGING -->
+                    <div class="inset-well rounded border border-emerald-500/40 overflow-hidden">
+                        <div class="px-3.5 py-2.5 bg-black/25 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500 text-black">STAGE 01</span>
+                                <span class="font-mono text-xs font-extrabold uppercase tracking-wide">MATERIAL PREP &amp; SUBSTRATE STAGING</span>
+                            </div>
+                            <span id="core-stage1-badge" class="font-mono text-[11px] font-bold text-amber-400">0/6 STAGED</span>
+                        </div>
+                        <div id="core-stage1-list" class="divide-y divide-[var(--border-color)]/70">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- PART 02: COMPOSITION ARCHITECTURE & LAYOUT + PASSIVE REFLECTION TIMER -->
+                    <div class="inset-well rounded border border-emerald-500/40 overflow-hidden">
+                        <div class="px-3.5 py-2.5 bg-black/25 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-400 text-black">STAGE 02</span>
+                                <span class="font-mono text-xs font-extrabold uppercase tracking-wide">COMPOSITION ARCHITECTURE &amp; LAYOUT</span>
+                            </div>
+                            <span id="core-stage2-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                        </div>
+
+                        <!-- Passive Thinking & Reflection Process Indicator + Dedicated Timer -->
+                        <div class="p-3.5 bg-sky-950/25 border-b border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-2.5">
+                                <span id="reflection-led" class="mt-1 w-3 h-3 rounded-full border border-black/50 bg-neutral-600 shrink-0"></span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                                            PASSIVE COGNITION &amp; REFLECTION LOOP
+                                        </span>
+                                        <span id="reflection-status-tag" class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-neutral-700/70 text-neutral-300 border border-neutral-500/40">
+                                            IDLE // DIRECT EXECUTION
+                                        </span>
+                                    </div>
+                                    <p class="font-mono text-[11px] opacity-75 mt-0.5">
+                                        Visual stepping-back, optical evaluation &amp; spatial problem-solving are active core output—not stalls.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+                                <div class="px-2.5 py-1.5 rounded bg-black/35 border border-[var(--border-color)] font-mono text-sm font-extrabold tabular-nums text-sky-300" id="reflection-timer-display">
+                                    00:00:00
+                                </div>
+                                <button type="button" onclick="toggleReflectionTimer()" id="btn-reflection-toggle"
+                                    class="tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-sky-400 bg-sky-500 hover:bg-sky-400 text-black cursor-pointer uppercase">
+                                    ENGAGE REFLECTION
+                                </button>
+                                <button type="button" onclick="resetReflectionTimer()" title="Zero Reflection Timer"
+                                    class="tactile-btn font-mono text-xs font-bold px-2 py-1.5 rounded border border-[var(--border-color)] bg-[var(--bg-card)] cursor-pointer">
+                                    ZERO
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="core-stage2-list" class="divide-y divide-[var(--border-color)]/70">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- PART 03: DESIGN FINALIZATION & REPETITIVE EXECUTION + SECONDARY AUDIO/VISUAL CHANNELS -->
+                    <div class="inset-well rounded border border-emerald-500/40 overflow-hidden">
+                        <div class="px-3.5 py-2.5 bg-black/25 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-purple-400 text-black">STAGE 03</span>
+                                <span class="font-mono text-xs font-extrabold uppercase tracking-wide">DESIGN FINALIZATION &amp; REPETITIVE EXECUTION</span>
+                            </div>
+                            <span id="core-stage3-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                        </div>
+
+                        <!-- Secondary Music / Movie Channels Telemetry Reminder -->
+                        <div class="p-3 bg-purple-950/30 border-b border-[var(--border-color)] flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-mono text-[10px] font-extrabold px-2 py-0.5 rounded bg-purple-500/25 text-purple-300 border border-purple-400/50 uppercase">
+                                    AUX SENSORY ROUTING
+                                </span>
+                                <span class="font-mono text-xs font-semibold text-purple-200">
+                                    LOW COGNITIVE LOAD PHASE: Safe to open secondary music / film channels for repetitive execution.
+                                </span>
+                            </div>
+                            <button type="button" onclick="toggleSecondaryChannels()" id="btn-secondary-channels"
+                                class="tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-purple-400/70 bg-purple-500/20 text-purple-200 cursor-pointer uppercase">
+                                CHANNELS: STANDBY
+                            </button>
+                        </div>
+
+                        <div id="core-stage3-list" class="divide-y divide-[var(--border-color)]/70">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -928,6 +1037,33 @@
             }
         ];
 
+
+        const DEFAULT_CORE_CONSOLE = {
+            stage1: [
+                { id: 'cc1-1', label: 'Papers, sketchpads & substrate boards staged on work surface', checked: false },
+                { id: 'cc1-2', label: 'Pens, pencils & drafting instruments calibrated and within reach', checked: false },
+                { id: 'cc1-3', label: 'Pigments, paints & mediums decanted / palette loaded', checked: false },
+                { id: 'cc1-4', label: 'Brushes, palette knives & rinse vessels staged', checked: false },
+                { id: 'cc1-5', label: 'Reference materials, visual logs & source documentation mounted', checked: false }
+            ],
+            stage2: [
+                { id: 'cc2-1', label: 'Thumbnail layouts & primary compositional geometry blocked in', checked: false },
+                { id: 'cc2-2', label: 'Preliminary value / color studies & proofs of concept executed', checked: false },
+                { id: 'cc2-3', label: 'Structural balance & focal hierarchy verified prior to full-scale lock-in', checked: false }
+            ],
+            stage3: [
+                { id: 'cc3-1', label: 'Secondary music / movie channel routing verified (optional sensory anchor)', checked: false },
+                { id: 'cc3-2', label: 'Planned repetitive surface passes, fill work & rendering executed', checked: false },
+                { id: 'cc3-3', label: 'Edge refinement, detail passes & final surface inspection complete', checked: false }
+            ],
+            reflection: {
+                running: false,
+                elapsedSeconds: 0,
+                lastTickTimestamp: null
+            },
+            secondaryChannelsActive: false
+        };
+
         // Application State
         let state = {
             energyMode: 'nominal', // 'scram' | 'nominal' | 'full' | 'refuel'
@@ -937,6 +1073,7 @@
             auxExpanded: false,
             tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
             passiveLoops: JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS)),
+            coreConsole: JSON.parse(JSON.stringify(DEFAULT_CORE_CONSOLE)),
             timer: {
                 mode: 'stopwatch', // 'stopwatch' | 'countdown'
                 elapsedSeconds: 0,
@@ -1093,6 +1230,23 @@
                             ...(parsed.timer || {})
                         }
                     };
+
+                    state.coreConsole = {
+                        ...JSON.parse(JSON.stringify(DEFAULT_CORE_CONSOLE)),
+                        ...(parsed.coreConsole || {}),
+                        reflection: {
+                            ...DEFAULT_CORE_CONSOLE.reflection,
+                            ...((parsed.coreConsole && parsed.coreConsole.reflection) || {})
+                        }
+                    };
+
+                    if (state.coreConsole.reflection.running && state.coreConsole.reflection.lastTickTimestamp) {
+                        const refDelta = Math.floor((Date.now() - state.coreConsole.reflection.lastTickTimestamp) / 1000);
+                        if (refDelta > 0) {
+                            state.coreConsole.reflection.elapsedSeconds += refDelta;
+                        }
+                        state.coreConsole.reflection.lastTickTimestamp = Date.now();
+                    }
 
                     if (state.timer.running && state.timer.lastTickTimestamp) {
                         const deltaSec = Math.floor((Date.now() - state.timer.lastTickTimestamp) / 1000);
@@ -1346,6 +1500,10 @@
             } else {
                 state.timer.running = false;
                 state.timer.lastTickTimestamp = null;
+                if (state.coreConsole && state.coreConsole.reflection.running) {
+                    state.coreConsole.reflection.running = false;
+                    state.coreConsole.reflection.lastTickTimestamp = null;
+                }
                 stopTimerInterval();
                 playSwitchSound('check-off');
                 showToast('CONTAINMENT RELEASED // READY FOR COOLDOWN');
@@ -1394,8 +1552,13 @@
                     } else {
                         state.timer.remainingSeconds = Math.max(0, state.timer.remainingSeconds - delta);
                     }
+                    if (state.coreConsole && state.coreConsole.reflection.running) {
+                        state.coreConsole.reflection.elapsedSeconds += delta;
+                        state.coreConsole.reflection.lastTickTimestamp = now;
+                    }
                     saveState();
                     renderTimerUI();
+                    renderCoreConsole();
                 }
             }, 500);
         }
@@ -1576,6 +1739,15 @@
                 l.offloadQueued = false;
             });
             state.lockdownActive = false;
+            if (state.coreConsole) {
+                ['stage1', 'stage2', 'stage3'].forEach(k => {
+                    state.coreConsole[k].forEach(item => item.checked = false);
+                });
+                state.coreConsole.reflection.running = false;
+                state.coreConsole.reflection.elapsedSeconds = 0;
+                state.coreConsole.reflection.lastTickTimestamp = null;
+                state.coreConsole.secondaryChannelsActive = false;
+            }
             state.timer.running = false;
             state.timer.elapsedSeconds = 0;
             state.timer.remainingSeconds = state.timer.countdownTargetSeconds;
@@ -1932,6 +2104,165 @@
             }
         }
 
+
+        // ==========================================
+        // CORE CRITICALITY SUB-CONSOLE LOGIC
+        // ==========================================
+        function toggleCoreConsoleTask(stageKey, itemId) {
+            if (!state.coreConsole || !state.coreConsole[stageKey]) return;
+            const item = state.coreConsole[stageKey].find(i => i.id === itemId);
+            if (!item) return;
+            item.checked = !item.checked;
+            playSwitchSound(item.checked ? 'check-on' : 'check-off');
+            saveState();
+            renderCoreConsole();
+        }
+
+        function toggleReflectionTimer() {
+            if (!state.coreConsole) return;
+            const ref = state.coreConsole.reflection;
+            ref.running = !ref.running;
+            if (ref.running) {
+                ref.lastTickTimestamp = Date.now();
+                if (!timerInterval) startTimerInterval();
+                playSwitchSound('check-on');
+                showToast('PASSIVE REFLECTION LOOP ENGAGED // COGNITIVE PROCESSING ACTIVE');
+            } else {
+                ref.lastTickTimestamp = null;
+                playSwitchSound('check-off');
+                showToast('PASSIVE REFLECTION LOOP PAUSED');
+            }
+            saveState();
+            renderCoreConsole();
+        }
+
+        function resetReflectionTimer() {
+            if (!state.coreConsole) return;
+            state.coreConsole.reflection.elapsedSeconds = 0;
+            if (state.coreConsole.reflection.running) {
+                state.coreConsole.reflection.lastTickTimestamp = Date.now();
+            }
+            playSwitchSound('check-off');
+            saveState();
+            renderCoreConsole();
+            showToast('REFLECTION CHRONOMETER ZEROED');
+        }
+
+        function toggleSecondaryChannels() {
+            if (!state.coreConsole) return;
+            state.coreConsole.secondaryChannelsActive = !state.coreConsole.secondaryChannelsActive;
+            playSwitchSound(state.coreConsole.secondaryChannelsActive ? 'check-on' : 'check-off');
+            saveState();
+            renderCoreConsole();
+            showToast(state.coreConsole.secondaryChannelsActive
+                ? 'AUX SENSORY CHANNELS ONLINE (MUSIC / FILM ROUTED)'
+                : 'AUX SENSORY CHANNELS STANDBY');
+        }
+
+        function renderCoreConsole() {
+            const consoleEl = document.getElementById('core-criticality-console');
+            if (!consoleEl || !state.coreConsole) return;
+
+            // Only display when Studio Lockdown / Reactor Criticality is ON (and not in 0% Refuel mode)
+            const isCriticalityActive = state.lockdownActive && state.energyMode !== 'refuel';
+            if (!isCriticalityActive) {
+                consoleEl.classList.add('hidden');
+                return;
+            }
+            consoleEl.classList.remove('hidden');
+
+            // Render each of the 3 sub-stages
+            const stages = [
+                { key: 'stage1', listId: 'core-stage1-list', badgeId: 'core-stage1-badge', suffix: 'STAGED' },
+                { key: 'stage2', listId: 'core-stage2-list', badgeId: 'core-stage2-badge', suffix: 'VERIFIED' },
+                { key: 'stage3', listId: 'core-stage3-list', badgeId: 'core-stage3-badge', suffix: 'VERIFIED' }
+            ];
+
+            stages.forEach(st => {
+                const items = state.coreConsole[st.key] || [];
+                const doneCount = items.filter(i => i.checked).length;
+                const badgeEl = document.getElementById(st.badgeId);
+                const listEl = document.getElementById(st.listId);
+
+                if (badgeEl) {
+                    badgeEl.textContent = `${doneCount}/${items.length} ${st.suffix}`;
+                    badgeEl.className = (items.length > 0 && doneCount === items.length)
+                        ? 'font-mono text-[11px] font-extrabold text-emerald-400 glow-green'
+                        : 'font-mono text-[11px] font-bold text-amber-400';
+                }
+
+                if (listEl) {
+                    listEl.innerHTML = items.map(item => `
+                        <div onclick="toggleCoreConsoleTask('${st.key}', '${item.id}')"
+                            class="px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-white/[0.03]">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <button type="button" role="checkbox" aria-checked="${item.checked}"
+                                    class="w-6 h-6 rounded shrink-0 border-2 flex items-center justify-center font-mono font-extrabold text-xs transition-all cursor-pointer ${
+                                        item.checked
+                                            ? 'bg-emerald-500 border-emerald-400 text-black shadow-[0_0_8px_rgba(16,185,129,0.4)]'
+                                            : 'bg-black/30 border-[var(--border-color)] text-transparent hover:border-emerald-400'
+                                    }">
+                                    ✓
+                                </button>
+                                <span class="text-xs sm:text-sm font-medium leading-snug ${item.checked ? 'line-through opacity-55' : ''}">
+                                    ${escapeHTML(item.label)}
+                                </span>
+                            </div>
+                            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                                item.checked
+                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                                    : 'bg-neutral-700/40 text-neutral-400 border border-neutral-600/40'
+                            }">
+                                ${item.checked ? 'READY' : 'PENDING'}
+                            </span>
+                        </div>
+                    `).join('');
+                }
+            });
+
+            // Render Stage 02 Passive Reflection Timer & Indicator
+            const ref = state.coreConsole.reflection;
+            const refDisplay = document.getElementById('reflection-timer-display');
+            const refLed = document.getElementById('reflection-led');
+            const refTag = document.getElementById('reflection-status-tag');
+            const refBtn = document.getElementById('btn-reflection-toggle');
+
+            if (refDisplay) refDisplay.textContent = formatSeconds(ref.elapsedSeconds);
+            if (ref.running) {
+                if (refLed) refLed.className = 'mt-1 w-3 h-3 rounded-full border border-black/50 bg-sky-400 shadow-[0_0_8px_#38bdf8] animate-pulse shrink-0';
+                if (refTag) {
+                    refTag.textContent = 'ACTIVE // PASSIVE REFLECTION IN PROGRESS';
+                    refTag.className = 'font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 border border-sky-400/50';
+                }
+                if (refBtn) {
+                    refBtn.textContent = 'PAUSE REFLECTION';
+                    refBtn.className = 'tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-amber-400 bg-amber-500 hover:bg-amber-400 text-black cursor-pointer uppercase';
+                }
+            } else {
+                if (refLed) refLed.className = 'mt-1 w-3 h-3 rounded-full border border-black/50 bg-neutral-600 shrink-0';
+                if (refTag) {
+                    refTag.textContent = 'IDLE // DIRECT EXECUTION';
+                    refTag.className = 'font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-neutral-700/70 text-neutral-300 border border-neutral-500/40';
+                }
+                if (refBtn) {
+                    refBtn.textContent = 'ENGAGE REFLECTION';
+                    refBtn.className = 'tactile-btn font-mono text-xs font-extrabold px-3 py-1.5 rounded border border-sky-400 bg-sky-500 hover:bg-sky-400 text-black cursor-pointer uppercase';
+                }
+            }
+
+            // Render Stage 03 Secondary Channels Toggle
+            const chanBtn = document.getElementById('btn-secondary-channels');
+            if (chanBtn) {
+                if (state.coreConsole.secondaryChannelsActive) {
+                    chanBtn.textContent = 'CHANNELS: ONLINE';
+                    chanBtn.className = 'tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-purple-400 bg-purple-500 text-black cursor-pointer uppercase';
+                } else {
+                    chanBtn.textContent = 'CHANNELS: STANDBY';
+                    chanBtn.className = 'tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-purple-400/70 bg-purple-500/20 text-purple-200 cursor-pointer uppercase';
+                }
+            }
+        }
+
         function renderLockdownSection() {
             const card = document.getElementById('phase-02-card');
             const banner = document.getElementById('lockdown-banner');
@@ -1971,6 +2302,7 @@
                 btnIcon.textContent = '🔒';
                 btnText.textContent = 'ENGAGE STUDIO CONTAINMENT';
             }
+            renderCoreConsole();
         }
 
         function renderTimerUI() {
