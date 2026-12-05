@@ -463,9 +463,15 @@
                                 CORE CRITICALITY OPERATIONS CONSOLE // STUDIO EXECUTION SUB-MODULES
                             </h3>
                         </div>
-                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase">
-                            ACTIVE ONLY IN CONTAINMENT
-                        </span>
+                        <div class="flex items-center gap-2 no-print">
+                            <button type="button" onclick="toggleCoreEditMode()" id="btn-core-edit-mode"
+                                class="tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-amber-400 text-amber-400 cursor-pointer uppercase">
+                                ✎ EDIT MODE: OFF
+                            </button>
+                            <span class="hidden sm:inline font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase">
+                                ACTIVE ONLY IN CONTAINMENT
+                            </span>
+                        </div>
                     </div>
 
                     <!-- PART 01: MATERIAL PREP & SUBSTRATE STAGING -->
@@ -475,7 +481,13 @@
                                 <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500 text-black">STAGE 01</span>
                                 <span class="font-mono text-xs font-extrabold uppercase tracking-wide">MATERIAL PREP &amp; SUBSTRATE STAGING</span>
                             </div>
-                            <span id="core-stage1-badge" class="font-mono text-[11px] font-bold text-amber-400">0/6 STAGED</span>
+                            <div class="flex items-center gap-2">
+                                <span id="core-stage1-badge" class="font-mono text-[11px] font-bold text-amber-400">0/5 STAGED</span>
+                                <button type="button" onclick="openCoreStepModal('stage1')" id="btn-add-core-stage1"
+                                    class="hidden no-print tactile-btn font-mono text-[10px] font-extrabold px-2 py-0.5 rounded border border-amber-400/70 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 cursor-pointer uppercase">
+                                    + STEP
+                                </button>
+                            </div>
                         </div>
                         <div id="core-stage1-list" class="divide-y divide-[var(--border-color)]/70">
                             <!-- Populated by JS -->
@@ -489,7 +501,13 @@
                                 <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-sky-400 text-black">STAGE 02</span>
                                 <span class="font-mono text-xs font-extrabold uppercase tracking-wide">COMPOSITION ARCHITECTURE &amp; LAYOUT</span>
                             </div>
-                            <span id="core-stage2-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                            <div class="flex items-center gap-2">
+                                <span id="core-stage2-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                                <button type="button" onclick="openCoreStepModal('stage2')" id="btn-add-core-stage2"
+                                    class="hidden no-print tactile-btn font-mono text-[10px] font-extrabold px-2 py-0.5 rounded border border-sky-400/70 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 cursor-pointer uppercase">
+                                    + STEP
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Passive Thinking & Reflection Process Indicator + Dedicated Timer -->
@@ -538,7 +556,13 @@
                                 <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-purple-400 text-black">STAGE 03</span>
                                 <span class="font-mono text-xs font-extrabold uppercase tracking-wide">DESIGN FINALIZATION &amp; REPETITIVE EXECUTION</span>
                             </div>
-                            <span id="core-stage3-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                            <div class="flex items-center gap-2">
+                                <span id="core-stage3-badge" class="font-mono text-[11px] font-bold text-amber-400">0/3 VERIFIED</span>
+                                <button type="button" onclick="openCoreStepModal('stage3')" id="btn-add-core-stage3"
+                                    class="hidden no-print tactile-btn font-mono text-[10px] font-extrabold px-2 py-0.5 rounded border border-purple-400/70 bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 cursor-pointer uppercase">
+                                    + STEP
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Secondary Music / Movie Channels Telemetry Reminder -->
@@ -760,6 +784,47 @@
                     <button type="submit"
                         class="tactile-btn font-mono text-xs font-extrabold px-4 py-2 rounded border border-teal-400 bg-teal-500 text-black cursor-pointer">
                         COMMIT LOOP
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: ADD / EDIT CORE CRITICALITY CONSOLE STEP -->
+    <div id="core-step-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+        <div class="industrial-card w-full max-w-md rounded-md overflow-hidden">
+            <div class="px-4 py-3 border-b border-[var(--border-color)] flex items-center justify-between bg-black/20">
+                <h3 id="core-modal-title" class="font-mono text-sm font-extrabold uppercase tracking-wider">ADD CORE EXECUTION STEP</h3>
+                <button type="button" onclick="closeCoreStepModal()" class="font-mono text-sm px-2 py-0.5 rounded hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+            <form id="core-step-form" onsubmit="saveCoreStepForm(event)" class="p-4 space-y-4">
+                <input type="hidden" id="edit-core-step-id">
+                <input type="hidden" id="edit-core-step-stage">
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">EXECUTION STAGE</label>
+                    <select id="select-core-step-stage" class="w-full px-3 py-2 rounded inset-well font-mono text-xs font-bold focus:outline-none focus:border-emerald-400">
+                        <option value="stage1">STAGE 01 — Material Prep &amp; Substrate Staging</option>
+                        <option value="stage2">STAGE 02 — Composition Architecture &amp; Layout</option>
+                        <option value="stage3">STAGE 03 — Design Finalization &amp; Repetitive Execution</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-xs font-bold uppercase mb-1.5">STEP DIRECTIVE / ACTION</label>
+                    <input type="text" id="input-core-step-label" required maxlength="140" placeholder="e.g., Mask border edges & mount reference grid"
+                        class="w-full px-3 py-2.5 rounded inset-well font-mono text-sm focus:outline-none focus:border-emerald-400">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-color)]">
+                    <button type="button" onclick="closeCoreStepModal()"
+                        class="tactile-btn font-mono text-xs font-bold px-4 py-2 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] cursor-pointer">
+                        CANCEL
+                    </button>
+                    <button type="submit"
+                        class="tactile-btn font-mono text-xs font-extrabold px-4 py-2 rounded border border-emerald-400 bg-emerald-500 text-black cursor-pointer">
+                        COMMIT STEP
                     </button>
                 </div>
             </form>
@@ -1061,7 +1126,8 @@
                 elapsedSeconds: 0,
                 lastTickTimestamp: null
             },
-            secondaryChannelsActive: false
+            secondaryChannelsActive: false,
+            editMode: false
         };
 
         // Application State
@@ -1764,6 +1830,7 @@
         function restoreDefaults() {
             state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
             state.passiveLoops = JSON.parse(JSON.stringify(DEFAULT_PASSIVE_LOOPS));
+            state.coreConsole = JSON.parse(JSON.stringify(DEFAULT_CORE_CONSOLE));
             playSwitchSound('rotary');
             if (resetGuardOpen) toggleResetGuard();
             saveState();
@@ -2108,6 +2175,113 @@
         // ==========================================
         // CORE CRITICALITY SUB-CONSOLE LOGIC
         // ==========================================
+        function toggleCoreEditMode() {
+            if (!state.coreConsole) return;
+            state.coreConsole.editMode = !state.coreConsole.editMode;
+            playSwitchSound(state.coreConsole.editMode ? 'rotary' : 'check-off');
+            saveState();
+            renderCoreConsole();
+            showToast(state.coreConsole.editMode
+                ? 'CORE CONSOLE EDIT MODE ENGAGED // ADD, MODIFY OR DELETE STEPS'
+                : 'CORE CONSOLE EDIT MODE LOCKED');
+        }
+
+        function openCoreStepModal(stageKey, itemId = null) {
+            const modal = document.getElementById('core-step-modal');
+            const titleEl = document.getElementById('core-modal-title');
+            const idInput = document.getElementById('edit-core-step-id');
+            const stageHidden = document.getElementById('edit-core-step-stage');
+            const stageSelect = document.getElementById('select-core-step-stage');
+            const labelInput = document.getElementById('input-core-step-label');
+
+            if (itemId && state.coreConsole && state.coreConsole[stageKey]) {
+                const item = state.coreConsole[stageKey].find(i => i.id === itemId);
+                if (!item) return;
+                titleEl.textContent = 'MODIFY CORE EXECUTION STEP';
+                idInput.value = item.id;
+                stageHidden.value = stageKey;
+                stageSelect.value = stageKey;
+                labelInput.value = item.label;
+            } else {
+                titleEl.textContent = 'ADD CORE EXECUTION STEP';
+                idInput.value = '';
+                stageHidden.value = stageKey;
+                stageSelect.value = stageKey;
+                labelInput.value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => labelInput.focus(), 50);
+            playSwitchSound('toggle');
+        }
+
+        function closeCoreStepModal() {
+            const modal = document.getElementById('core-step-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCoreStepForm(e) {
+            e.preventDefault();
+            if (!state.coreConsole) return;
+            const id = document.getElementById('edit-core-step-id').value;
+            const origStage = document.getElementById('edit-core-step-stage').value;
+            const targetStage = document.getElementById('select-core-step-stage').value;
+            const label = document.getElementById('input-core-step-label').value.trim();
+
+            if (!label || !state.coreConsole[targetStage]) return;
+
+            if (id) {
+                const origList = state.coreConsole[origStage] || [];
+                const idx = origList.findIndex(i => i.id === id);
+                if (idx !== -1) {
+                    const existing = origList[idx];
+                    existing.label = label;
+                    if (origStage !== targetStage) {
+                        origList.splice(idx, 1);
+                        state.coreConsole[targetStage].push(existing);
+                    }
+                }
+                showToast('CORE CONSOLE STEP UPDATED');
+            } else {
+                state.coreConsole[targetStage].push({
+                    id: 'cc-' + Date.now(),
+                    label,
+                    checked: false
+                });
+                showToast('NEW CORE CONSOLE STEP ADDED');
+            }
+
+            playSwitchSound('check-on');
+            saveState();
+            closeCoreStepModal();
+            renderCoreConsole();
+        }
+
+        function deleteCoreConsoleTask(stageKey, itemId) {
+            if (!state.coreConsole || !state.coreConsole[stageKey]) return;
+            state.coreConsole[stageKey] = state.coreConsole[stageKey].filter(i => i.id !== itemId);
+            playSwitchSound('check-off');
+            saveState();
+            renderCoreConsole();
+            showToast('CORE CONSOLE STEP REMOVED');
+        }
+
+        function moveCoreConsoleTask(stageKey, itemId, direction) {
+            if (!state.coreConsole || !state.coreConsole[stageKey]) return;
+            const list = state.coreConsole[stageKey];
+            const idx = list.findIndex(i => i.id === itemId);
+            const targetIdx = idx + direction;
+            if (idx === -1 || targetIdx < 0 || targetIdx >= list.length) return;
+            const [item] = list.splice(idx, 1);
+            list.splice(targetIdx, 0, item);
+            playSwitchSound('toggle');
+            saveState();
+            renderCoreConsole();
+        }
+
         function toggleCoreConsoleTask(stageKey, itemId) {
             if (!state.coreConsole || !state.coreConsole[stageKey]) return;
             const item = state.coreConsole[stageKey].find(i => i.id === itemId);
@@ -2171,11 +2345,23 @@
             }
             consoleEl.classList.remove('hidden');
 
+            const isEditing = Boolean(state.coreConsole.editMode);
+            const editModeBtn = document.getElementById('btn-core-edit-mode');
+            if (editModeBtn) {
+                if (isEditing) {
+                    editModeBtn.textContent = '✎ EDIT MODE: ON';
+                    editModeBtn.className = 'tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-amber-400 bg-amber-500 text-black cursor-pointer uppercase';
+                } else {
+                    editModeBtn.textContent = '✎ EDIT MODE: OFF';
+                    editModeBtn.className = 'tactile-btn font-mono text-[11px] font-extrabold px-2.5 py-1 rounded border border-[var(--border-color)] bg-[var(--bg-inset)] hover:border-amber-400 text-amber-400 cursor-pointer uppercase';
+                }
+            }
+
             // Render each of the 3 sub-stages
             const stages = [
-                { key: 'stage1', listId: 'core-stage1-list', badgeId: 'core-stage1-badge', suffix: 'STAGED' },
-                { key: 'stage2', listId: 'core-stage2-list', badgeId: 'core-stage2-badge', suffix: 'VERIFIED' },
-                { key: 'stage3', listId: 'core-stage3-list', badgeId: 'core-stage3-badge', suffix: 'VERIFIED' }
+                { key: 'stage1', listId: 'core-stage1-list', badgeId: 'core-stage1-badge', addBtnId: 'btn-add-core-stage1', suffix: 'STAGED' },
+                { key: 'stage2', listId: 'core-stage2-list', badgeId: 'core-stage2-badge', addBtnId: 'btn-add-core-stage2', suffix: 'VERIFIED' },
+                { key: 'stage3', listId: 'core-stage3-list', badgeId: 'core-stage3-badge', addBtnId: 'btn-add-core-stage3', suffix: 'VERIFIED' }
             ];
 
             stages.forEach(st => {
@@ -2183,6 +2369,15 @@
                 const doneCount = items.filter(i => i.checked).length;
                 const badgeEl = document.getElementById(st.badgeId);
                 const listEl = document.getElementById(st.listId);
+                const addBtnEl = document.getElementById(st.addBtnId);
+
+                if (addBtnEl) {
+                    if (isEditing) {
+                        addBtnEl.classList.remove('hidden');
+                    } else {
+                        addBtnEl.classList.add('hidden');
+                    }
+                }
 
                 if (badgeEl) {
                     badgeEl.textContent = `${doneCount}/${items.length} ${st.suffix}`;
@@ -2192,10 +2387,15 @@
                 }
 
                 if (listEl) {
-                    listEl.innerHTML = items.map(item => `
-                        <div onclick="toggleCoreConsoleTask('${st.key}', '${item.id}')"
-                            class="px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-white/[0.03]">
-                            <div class="flex items-center gap-3 min-w-0">
+                    if (items.length === 0) {
+                        listEl.innerHTML = `<div class="px-3.5 py-3 font-mono text-xs opacity-60 text-center">NO STEPS CONFIGURED FOR THIS STAGE.${isEditing ? ' USE + STEP TO ADD.' : ''}</div>`;
+                        return;
+                    }
+
+                    listEl.innerHTML = items.map((item, idx) => `
+                        <div class="px-3.5 py-2.5 flex items-center justify-between gap-3 select-none hover:bg-white/[0.03] ${isEditing ? 'border-l-2 border-l-amber-500/70' : ''}">
+                            <div onclick="${isEditing ? `openCoreStepModal('${st.key}', '${item.id}')` : `toggleCoreConsoleTask('${st.key}', '${item.id}')`}"
+                                class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
                                 <button type="button" role="checkbox" aria-checked="${item.checked}"
                                     class="w-6 h-6 rounded shrink-0 border-2 flex items-center justify-center font-mono font-extrabold text-xs transition-all cursor-pointer ${
                                         item.checked
@@ -2204,17 +2404,39 @@
                                     }">
                                     ✓
                                 </button>
-                                <span class="text-xs sm:text-sm font-medium leading-snug ${item.checked ? 'line-through opacity-55' : ''}">
+                                <span class="text-xs sm:text-sm font-medium leading-snug ${item.checked && !isEditing ? 'line-through opacity-55' : ''}">
                                     ${escapeHTML(item.label)}
                                 </span>
                             </div>
-                            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
-                                item.checked
-                                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                                    : 'bg-neutral-700/40 text-neutral-400 border border-neutral-600/40'
-                            }">
-                                ${item.checked ? 'READY' : 'PENDING'}
-                            </span>
+
+                            ${isEditing ? `
+                                <div class="flex items-center gap-1 shrink-0 no-print">
+                                    <button type="button" onclick="moveCoreConsoleTask('${st.key}', '${item.id}', -1)" title="Move Up" ${idx === 0 ? 'disabled' : ''}
+                                        class="px-1.5 py-1 rounded hover:bg-white/10 font-mono text-xs cursor-pointer ${idx === 0 ? 'opacity-25 cursor-not-allowed' : 'opacity-75 hover:opacity-100'}">
+                                        ↑
+                                    </button>
+                                    <button type="button" onclick="moveCoreConsoleTask('${st.key}', '${item.id}', 1)" title="Move Down" ${idx === items.length - 1 ? 'disabled' : ''}
+                                        class="px-1.5 py-1 rounded hover:bg-white/10 font-mono text-xs cursor-pointer ${idx === items.length - 1 ? 'opacity-25 cursor-not-allowed' : 'opacity-75 hover:opacity-100'}">
+                                        ↓
+                                    </button>
+                                    <button type="button" onclick="openCoreStepModal('${st.key}', '${item.id}')" title="Modify Step"
+                                        class="px-1.5 py-1 rounded hover:bg-amber-500/20 text-amber-300 font-mono text-xs cursor-pointer">
+                                        ✎
+                                    </button>
+                                    <button type="button" onclick="deleteCoreConsoleTask('${st.key}', '${item.id}')" title="Delete Step"
+                                        class="px-1.5 py-1 rounded hover:bg-red-500/20 text-red-400 font-mono text-xs cursor-pointer">
+                                        ✕
+                                    </button>
+                                </div>
+                            ` : `
+                                <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                                    item.checked
+                                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                                        : 'bg-neutral-700/40 text-neutral-400 border border-neutral-600/40'
+                                }">
+                                    ${item.checked ? 'READY' : 'PENDING'}
+                                </span>
+                            `}
                         </div>
                     `).join('');
                 }
@@ -2410,6 +2632,7 @@
             if (e.key === 'Escape') {
                 closeStepModal();
                 closePassiveModal();
+                closeCoreStepModal();
             }
         });
 
